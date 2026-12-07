@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：3-1 力の3つのはたらき（B5両面・全30問）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 7mm 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #e6ebf0;
+    font-size: 10.2pt;
+    line-height: 1.45;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（182mm x 257mm） */
+  .page {
+    width: 182mm;
+    height: 257mm;
+    margin: 14px auto;
+    padding: 7mm 9mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 12pt;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 8.8pt;
+    color: #333;
+    font-weight: bold;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 5px 9px;
+    margin-bottom: 7px;
+    font-size: 9.5pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lead-text {
+    font-size: 9.6pt;
+    font-weight: bold;
+    margin: 1px 0 6px 0;
+    line-height: 1.4;
+  }
+
+  .word-bank {
+    background: #eef3f8;
+    border: 1px solid #b8c7d9;
+    border-left: 4px solid #1e3a5f;
+    padding: 6px 10px;
+    border-radius: 3px;
+    margin-bottom: 7px;
+    font-size: 9.2pt;
+    line-height: 1.45;
+  }
+
+  .q-container {
+    flex: 1;
+    border: 1px solid #888;
+    border-radius: 4px;
+    padding: 5px 10px;
+    background: #fcfdfe;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .q-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4.5px 0;
+    border-bottom: 1px dashed #cfd8e3;
+    font-size: 10.2pt;
+    line-height: 1.42;
+  }
+  .q-item:last-child {
+    border-bottom: none;
+  }
+  .q-text {
+    flex: 1;
+    padding-right: 8px;
+  }
+  .q-num {
+    font-weight: bold;
+    display: inline-block;
+    min-width: 2.3em;
+  }
+  .q-note {
+    font-size: 8.4pt;
+    color: #333;
+    display: block;
+    padding-left: 2.3em;
+    margin-top: 1px;
+  }
+  .q-bracket {
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 10.5pt;
+  }
+
+  /* 広い解答欄 */
+  .ans-slot {
+    display: inline-block;
+    min-width: 2.3em;
+    text-align: center;
+    padding: 0 2px;
+  }
+
+  /* 解答・指導ポイント表示制御 */
+  .ans {
+    display: none;
+    color: #c9006b;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+
+  .guide-box {
+    display: none;
+    margin-top: 5px;
+    border: 1px solid #c9006b;
+    background: #fff7fb;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 7.8pt;
+    line-height: 1.35;
+    color: #333;
+  }
+  .guide-box strong {
+    color: #c9006b;
+  }
+  body.show-answers .guide-box {
+    display: block;
+  }
+
+  .footer-note {
+    margin-top: 5px;
+    padding-top: 3px;
+    border-top: 1px solid #aaa;
+    font-size: 8.2pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      height: 243mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（解答・指導ポイント）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・両面2ページ）</button>
+  <span class="hint">※印刷設定で用紙サイズを「B5」、両面印刷を「長辺とじ」、倍率を「100%（実際のサイズ）」に設定してください。</span>
+</div>
+
+<!-- ==================== 表面（B5 1/2）：基本の日常現象 (1)〜(15) ==================== -->
+<div class="page">
+  <div class="page-body">
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-1 力の3つのはたらき（表面）</div>
+      <div class="header-sub">基本編（15問）</div>
+    </div>
+
+    <div class="name-box">
+      <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+      <span>得点：　　　 / 30</span>
+    </div>
+
+    <div class="lead-text">
+      次の(1)〜(15)の現象は、力のどのようなはたらきによるものか。下の【語群】から最も適切なものを1つずつ選び、記号で答えなさい。
+    </div>
+
+    <div class="word-bank">
+      <strong>【語群】</strong>　<strong>ア</strong>：物体を変形させるはたらき　　<strong>イ</strong>：物体の動き（速さや向き）を変えるはたらき　　<strong>ウ</strong>：物体を支えるはたらき
+    </div>
+
+    <div class="q-container">
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(1)</span>輪ゴムを両手で引っ張ると、長さが伸びた。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(2)</span>止まっているサッカーボールをけったら、勢いよく転がり出した。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(3)</span>重い辞書を机の上に置いたとき、机が辞書を下から支えている。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(4)</span>空き缶を足でふみつけると、ぺしゃんこにつぶれた。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(5)</span>走っている自転車のブレーキをかけると、スピードが落ちて止まった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(6)</span>買い物袋を手で持って、地面に落ちないように持ち上げ続けている。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(7)</span>スポンジを指でぎゅっと押すと、へこんだ。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(8)</span>飛んできたテニスボールをラケットで打ち返すと、飛ぶ向きが変わった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(9)</span>天井から糸でつるされた照明器具が、落ちずに静止している。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(10)</span>ねんどを手でこねて、いろいろな形を作った。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(11)</span>坂道を転がり落ちるボールが、だんだん速くなっていく。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(12)</span>冷蔵庫のドアに、磁石（マグネット）がくっついて落ちない。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(13)</span>ばねに重りをつるすと、ばねが下に伸びた。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(14)</span>机の上をすべっている消しゴムが、摩擦によってだんだん遅くなり止まった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(15)</span>鉄棒に両手でぶら下がって、体を空中に保っている。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <strong>【表面の指導ポイント】</strong>
+      (1)(4)(7)(10)(13)：形や長さが変わる現象はすべて<strong>ア（変形）</strong>。
+      (2)(5)(8)(11)(14)：動き出す・速くなる・遅くなる・止まる・向きが変わるはすべて<strong>イ（動きの変化）</strong>。
+      (3)(6)(9)(12)(15)：重力などに逆らってその場に静止させている状態は<strong>ウ（支える）</strong>。
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※「速さが遅くなる・止まる」のも「動きを変えるはたらき（イ）」に入ります。裏面(16)〜(30)にも挑戦しよう！</span>
+    <span>- 表面（1 / 2） -</span>
+  </div>
+</div>
+
+<!-- ==================== 裏面（B5 2/2）：スポーツ・自然・ひっかけ現象 (16)〜(30) ==================== -->
+<div class="page">
+  <div class="page-body">
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-1 力の3つのはたらき（裏面）</div>
+      <div class="header-sub">応用・ひっかけ編（15問）</div>
+    </div>
+
+    <div class="lead-text">
+      次の(16)〜(30)の現象は、力のどのようなはたらきによるものか。表面と同じ【語群】から最も適切なものを1つずつ選び、記号で答えなさい。
+    </div>
+
+    <div class="word-bank">
+      <strong>【語群】</strong>　<strong>ア</strong>：物体を変形させるはたらき　　<strong>イ</strong>：物体の動き（速さや向き）を変えるはたらき　　<strong>ウ</strong>：物体を支えるはたらき
+    </div>
+
+    <div class="q-container">
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(16)</span>弓道の弓の弦（つる）を引くと、木の弓が大きくしなった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(17)</span>ビリヤードの白い球を別の球に当てると、当たった球が動き出した。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(18)</span>クッションの上に座ると、クッションが沈み込んでへこんだ。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(19)</span>公園のブランコに座って静止しているとき、鎖（くさり）が体を引っ張っている。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(20)</span>卓球のスマッシュを打つと、ボールのスピードが一気に速くなった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(21)</span>紙を両手で引っ張ったら、びりっと破れた。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(22)</span>重い荷物を持ち上げようと力を入れたが、重すぎてまったく動かなかった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(23)</span>カーブを曲がる電車の車体に横向きの力がはたらき、進行方向が変わった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(24)</span>強い風が吹いて、道路わきの木の枝が大きく曲がった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(25)</span>磁石のN極とN極を近づけて反発させ、上の磁石が空中に浮いて静止している。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(26)</span>野球のピッチャーが投げたボールを、バッターが打ち返した。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(27)</span>金属の定規の両端を持って力を加えると、定規が弓なりに曲がった。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(28)</span>綱引きで両チームが同じ力で引き合い、綱が真ん中で止まったまま動かない。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(29)</span>落としかけたガラスのコップを、床に落ちる寸前で手でキャッチして止めた。</div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      </div>
+      <div class="q-item">
+        <div class="q-text"><span class="q-num">(30)</span>トランポリンの上に乗って静止しているとき、トランポリンの膜が下にたわんでいる。<span class="q-note">（※「膜がたわんでいること」に注目して答えなさい）</span></div>
+        <div class="q-bracket">［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <strong>【裏面の指導ポイント（ひっかけ問題解説）】</strong>
+      (21)：形が変わってちぎれる現象も<strong>ア（変形）</strong>。
+      (22)：力を加えても動かず静止したままの状態は<strong>ウ（支える）</strong>。
+      (28)：教科書導入の「つな引き」の例で、力が加わりながら静止して支え合っている状態なので<strong>ウ</strong>。
+      (30)：人が支えられていることではなく「膜がたわんでいること（形の変化）」に着目させる問題なので<strong>ア</strong>。
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※30問すべて解けたら、上部のボタン（先生用）や解答を見て答え合わせをしよう！</span>
+    <span>- 裏面（2 / 2） -</span>
+  </div>
+</div>
+
+</body>
+</html>
