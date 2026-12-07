@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：3-7 2つの力がはたらくとき（力のつり合い作図・B5×4ページ）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 7mm 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #e6ebf0;
+    font-size: 8.6pt;
+    line-height: 1.33;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（182mm x 257mm） */
+  .page {
+    width: 182mm;
+    height: 257mm;
+    margin: 14px auto;
+    padding: 7mm 9mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 11.1pt;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 8.0pt;
+    color: #333;
+    font-weight: bold;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 3px 8px;
+    margin-bottom: 4px;
+    font-size: 8.7pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sec-title {
+    font-size: 9.1pt;
+    font-weight: bold;
+    background: #eef3f8;
+    border-left: 4px solid #1e3a5f;
+    padding: 2px 7px;
+    margin: 4px 0 3px 0;
+  }
+  .sec-lead {
+    font-size: 8.2pt;
+    margin-bottom: 3px;
+  }
+
+  /* 広い解答欄 */
+  .ans-slot {
+    display: inline-block;
+    min-width: 2.2em;
+    text-align: center;
+    padding: 0 2px;
+  }
+  .ans-slot-md {
+    display: inline-block;
+    min-width: 4.4em;
+    text-align: center;
+    padding: 0 3px;
+  }
+  .ans-slot-lg {
+    display: inline-block;
+    min-width: 6.2em;
+    text-align: center;
+    padding: 0 3px;
+  }
+
+  /* ルール表（1枚目） */
+  .rule-box {
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 4px 8px;
+    background: #fafbfd;
+    margin-bottom: 4px;
+    font-size: 8.2pt;
+    line-height: 1.40;
+  }
+  .rule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3px;
+    font-size: 8.0pt;
+  }
+  .rule-table th, .rule-table td {
+    border: 1px solid #555;
+    padding: 2.5px 5px;
+  }
+  .rule-table th {
+    background: #e9eff6;
+    text-align: center;
+  }
+  .rule-table td.cat-col {
+    font-weight: bold;
+    background: #f5f8fb;
+    width: 27%;
+    text-align: center;
+  }
+
+  /* 作図カード（2列レイアウト・ページ下までしっかり配置） */
+  .draw-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+    margin-top: 3px;
+  }
+  .draw-card {
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 4px 7px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .draw-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 1.5px;
+    margin-bottom: 3px;
+    font-weight: bold;
+    font-size: 8.4pt;
+  }
+  .diff-tag {
+    font-size: 7.1pt;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    background: #e8eef5;
+    color: #1e3a5f;
+    font-weight: bold;
+  }
+  .diff-tag.hard {
+    background: #fce8e6;
+    color: #b31412;
+  }
+  .q-statement {
+    font-size: 8.0pt;
+    line-height: 1.31;
+    margin-bottom: 3px;
+  }
+  .grid-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .scale-caption {
+    font-size: 8.0pt;
+    font-weight: bold;
+    margin-top: 1px;
+    color: #222;
+  }
+
+  /* チェック問題ボックス */
+  .mini-box {
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    padding: 4px 8px;
+    background: #fcfdfe;
+    font-size: 8.2pt;
+    margin-top: 3px;
+  }
+  .writing-line {
+    border: 1px solid #888;
+    border-radius: 3px;
+    background: #fff;
+    min-height: 22px;
+    padding: 2px 6px;
+    margin-top: 2px;
+    font-size: 8.0pt;
+  }
+
+  /* 解答表示制御 */
+  .ans {
+    display: none;
+    color: #c9006b;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+  .ans-block {
+    display: none;
+    color: #c9006b;
+    font-weight: bold;
+    font-size: 7.4pt;
+    margin-top: 1px;
+    text-align: center;
+  }
+  body.show-answers .ans-block {
+    display: block;
+  }
+  .ans-svg {
+    display: none;
+  }
+  body.show-answers .ans-svg {
+    display: inline;
+  }
+
+  .footer-note {
+    padding-top: 2px;
+    border-top: 1px solid #aaa;
+    font-size: 7.6pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      height: 243mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（赤矢印・解答）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・4ページ）</button>
+  <span class="hint">※印刷設定で用紙サイズを「B5」、倍率を「100%（実際のサイズ）」に設定してください（全20問＋総チェック）。</span>
+</div>
+
+<!-- ==================== 1枚目（B5 1/4）：2力のつり合いルール確認＋基本作図(1)〜(4) ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-7 2つの力がはたらくとき（1枚目）</div>
+      <div class="header-sub">単元3-7 2力のつり合い条件・基本作図①</div>
+    </div>
+
+    <div class="name-box">
+      <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+      <span>確認：　　　 / 28</span>
+    </div>
+
+    <!-- 大問1：2力のつり合い条件の確認 -->
+    <div class="sec-title">1．2力のつり合い条件と作図のポイント</div>
+    <div class="rule-box">
+      <div>
+        <strong>(1) 2力のつり合い：</strong>1つの物体に2つの力がはたらいて物体が動かない（静止している）とき、2つの力は<strong>［<span class="ans-slot-md"><span class="ans">つり合って</span></span>］</strong>いるという。
+      </div>
+      <div>
+        <strong>(2) 2力がつり合う3つの条件：</strong><br>
+        　① 2つの力の<strong>［<span class="ans-slot-md"><span class="ans">大きさ</span></span>］</strong>が等しい。　② 2つの力の<strong>［<span class="ans-slot-md"><span class="ans">向き</span></span>］</strong>が反対である。　③ 2つの力が<strong>［<span class="ans-slot-lg"><span class="ans">同一直線</span></span>］</strong>上にある。
+      </div>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>つり合いの組み合わせ</th>
+            <th>つり合う2つの力と作用点（●）の位置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cat-col">重力 と 弾性力</td>
+            <td><strong>重力</strong>（物体の中心から真下）と、<strong>ばねの弾性力</strong>（ばねとの接点から真上）</td>
+          </tr>
+          <tr>
+            <td class="cat-col">引く力 と 摩擦力</td>
+            <td><strong>物体を引く力</strong>（ひも等との接点）と、<strong>摩擦力</strong>（床との接面の中心から反対向き）</td>
+          </tr>
+          <tr>
+            <td class="cat-col">重力 と 磁力</td>
+            <td><strong>重力</strong>（物体の中心から真下）と、<strong>磁石の磁力</strong>（物体の中心から反対向き）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 大問2：2力のつり合い作図①（片方の矢印からもう片方をかく基本4問） -->
+    <div class="sec-title">2．2力のつり合い作図①（もう1つの力を作図しよう：4問）</div>
+    <div class="sec-lead">
+      次の(1)〜(4)の物体は、2つの力がつり合って静止している。図の黒矢印の力と<strong>つり合うもう1つの力</strong>を赤矢印（または太い矢印）で作図しなさい。<strong>作用点に「●」をつけること。</strong>
+    </div>
+
+    <div class="draw-grid">
+      <!-- (1) ばねにつるされたおもり（重力→弾性力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(1) ばねにつるされたおもり</span>
+          <span class="diff-tag">基本・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          ばねにつるされて静止しているおもりにはたらく<strong>「重力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="198" height="108" viewBox="0 0 198 108" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="dash18" width="18" height="18" patternUnits="userSpaceOnUse">
+                <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#666" stroke-width="0.7" stroke-dasharray="2.5,2"/>
+              </pattern>
+            </defs>
+            <rect width="198" height="108" fill="url(#dash18)"/>
+            <rect width="198" height="108" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="63" y1="0" x2="135" y2="0" stroke="#111" stroke-width="2"/>
+            <path d="M99,0 L99,6 L93,10 L105,16 L93,22 L105,28 L93,34 L99,36" fill="none" stroke="#111" stroke-width="1.3"/>
+            <circle cx="99" cy="54" r="18" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="122" y="58" font-size="10" fill="#111">おもり</text>
+            <!-- 既知の力：重力（中心99,54から下へ2マス=90） -->
+            <circle cx="99" cy="54" r="2.6" fill="#111"/>
+            <line x1="99" y1="54" x2="99" y2="83" stroke="#111" stroke-width="2"/>
+            <polygon points="99,90 95,82 103,82" fill="#111"/>
+            <!-- 解答：弾性力（接点99,36から上へ2マス=0） -->
+            <g class="ans-svg">
+              <circle cx="99" cy="36" r="3.2" fill="#c9006b"/>
+              <line x1="99" y1="36" x2="99" y2="7" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="99,0 94,9 104,9" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">ばねがおもりを引く弾性力（接点から真上へ2目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (2) ばねと手で引き合う物体（手の力→弾性力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(2) ばねにつないで引いた物体</span>
+          <span class="diff-tag">基本・弾性力</span>
+        </div>
+        <div class="q-statement">
+          なめらかな机の上で、ばねにつないだ物体を右へ引いて静止させた。<strong>「手が引く力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="198" height="108" viewBox="0 0 198 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="198" height="108" fill="url(#dash18)"/>
+            <rect width="198" height="108" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="18" y1="18" x2="18" y2="90" stroke="#111" stroke-width="1.6"/>
+            <path d="M18,54 L26,54 L31,46 L39,62 L47,46 L55,62 L63,46 L71,62 L76,54 L81,54" fill="none" stroke="#111" stroke-width="1.3"/>
+            <rect x="81" y="36" width="36" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="99" y="57" font-size="9.5" text-anchor="middle" fill="#111">物体</text>
+            <!-- 既知：手が引く力（117,54から右へ3マス=171） -->
+            <circle cx="117" cy="54" r="2.6" fill="#111"/>
+            <line x1="117" y1="54" x2="164" y2="54" stroke="#111" stroke-width="2"/>
+            <polygon points="171,54 163,50 163,58" fill="#111"/>
+            <!-- 解答：弾性力（81,54から左へ3マス=27） -->
+            <g class="ans-svg">
+              <circle cx="81" cy="54" r="3.2" fill="#c9006b"/>
+              <line x1="81" y1="54" x2="34" y2="54" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="27,54 36,49 36,59" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">ばねが物体を引く弾性力（接点から左へ3目盛り＝6 N）</div>
+        </div>
+      </div>
+
+      <!-- (3) 引いても動かない箱（引く力→摩擦力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(3) 引いても動かない箱</span>
+          <span class="diff-tag">基本・摩擦力</span>
+        </div>
+        <div class="q-statement">
+          あらい床の上の箱を右向きに引いたが動かなかった。<strong>「ひもが箱を引く力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="198" height="108" viewBox="0 0 198 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="198" height="108" fill="url(#dash18)"/>
+            <rect width="198" height="108" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="18" y1="72" x2="180" y2="72" stroke="#111" stroke-width="1.6"/>
+            <rect x="81" y="36" width="36" height="36" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="99" y="57" font-size="9.5" text-anchor="middle" fill="#111">箱</text>
+            <line x1="117" y1="54" x2="180" y2="54" stroke="#111" stroke-width="1.2"/>
+            <!-- 既知：ひもが引く力（117,54 -> 171,54 = 3マス） -->
+            <circle cx="117" cy="54" r="2.6" fill="#111"/>
+            <line x1="117" y1="54" x2="164" y2="54" stroke="#111" stroke-width="2"/>
+            <polygon points="171,54 163,50 163,58" fill="#111"/>
+            <!-- 解答：摩擦力（底面中心99,72 -> 45,72 = 3マス） -->
+            <g class="ans-svg">
+              <circle cx="99" cy="72" r="3.2" fill="#c9006b"/>
+              <line x1="99" y1="72" x2="52" y2="72" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="45,72 54,67 54,77" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">床から受ける摩擦力（底面中心から左へ3目盛り＝3 N）</div>
+        </div>
+      </div>
+
+      <!-- (4) 空中に浮かんで静止する磁石P（重力→磁力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(4) 空中に浮かぶ磁石P</span>
+          <span class="diff-tag">基本・重力と磁力</span>
+        </div>
+        <div class="q-statement">
+          下の磁石Qと反発して空中で静止している磁石Pにはたらく<strong>「重力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="198" height="108" viewBox="0 0 198 108" xmlns="http://www.w3.org/2000/svg">
+            <rect width="198" height="108" fill="url(#dash18)"/>
+            <rect width="198" height="108" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <rect x="93" y="18" width="12" height="54" fill="#fff" stroke="#111" stroke-width="1.1"/>
+            <line x1="27" y1="90" x2="171" y2="90" stroke="#111" stroke-width="1.5"/>
+            <rect x="63" y="72" width="72" height="18" fill="#dce1e7" stroke="#111" stroke-width="1.3"/>
+            <text x="27" y="85" font-size="9.5" fill="#111">磁石Q</text>
+            <rect x="63" y="45" width="72" height="18" fill="#dce1e7" stroke="#111" stroke-width="1.3"/>
+            <text x="27" y="58" font-size="9.5" fill="#111">磁石P</text>
+            <!-- 既知：重力（99,54 -> 99,108 = 3マス） -->
+            <circle cx="99" cy="54" r="2.6" fill="#111"/>
+            <line x1="99" y1="54" x2="99" y2="101" stroke="#111" stroke-width="2"/>
+            <polygon points="99,108 95,100 103,100" fill="#111"/>
+            <!-- 解答：磁力（99,54 -> 99,0 = 3マス） -->
+            <g class="ans-svg">
+              <line x1="99" y1="54" x2="99" y2="7" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="99,0 94,9 104,9" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">磁石Qが磁石Pを押す磁力（磁石Pの中心から真上へ3目盛り）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※ポイント：(3)のように、引く力の作用点と摩擦力の作用点がずれるとき、少し斜めにずれて見えることがある！</span>
+    <span>- 1 / 4 -</span>
+  </div>
+</div>
+
+<!-- ==================== 2枚目（B5 2/4）：重力と弾性力のつり合い作図(5)〜(10) 6問 ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-7 2つの力がはたらくとき（2枚目）</div>
+      <div class="header-sub">単元3-7 重力と弾性力のつり合い作図（6問）</div>
+    </div>
+
+    <div class="sec-title">3．つり合う2力の作図トレーニング②（重力 と 弾性力）</div>
+    <div class="sec-lead">
+      次の(5)〜(10)は、物体が静止して<strong>2つの力がつり合っている</strong>ようすを表している。指定された<strong>2つの力（または残りの力）</strong>をすべて作図しなさい。（100 g の物体にはたらく重力を 1 N とする）
+    </div>
+
+    <div class="draw-grid">
+      <!-- (5) ばねにつるされた300gのおもり（2力とも作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(5) ばねにつるされたおもり（2力作図）</span>
+          <span class="diff-tag">基本・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          質量 <strong>300 g</strong> のおもりをつるして静止した。おもりにはたらく<strong>「重力」と「ばねの弾性力」の2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="112" viewBox="0 0 192 112" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="dash16" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#666" stroke-width="0.7" stroke-dasharray="2.5,2"/>
+              </pattern>
+            </defs>
+            <rect width="192" height="112" fill="url(#dash16)"/>
+            <rect width="192" height="112" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="64" y1="0" x2="128" y2="0" stroke="#111" stroke-width="2"/>
+            <path d="M96,0 L96,6 L90,10 L102,16 L90,22 L102,28 L96,32" fill="none" stroke="#111" stroke-width="1.3"/>
+            <rect x="80" y="32" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="52" font-size="9.5" fill="#111">おもり</text>
+            <g class="ans-svg">
+              <!-- 重力（96,48 -> 96,96 = 3マス） -->
+              <circle cx="96" cy="48" r="3" fill="#c9006b"/>
+              <line x1="96" y1="48" x2="96" y2="89" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,96 91,87 101,87" fill="#c9006b"/>
+              <!-- 弾性力（96,32 -> 96,0 = 2マス? いや1目盛り1.5Nにしよう） -->
+              <circle cx="96" cy="32" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="32" x2="96" y2="7" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,0 91,9 101,9" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1.5 N ）</div>
+          <div class="ans-block">重力（中心から下2目盛り＝3N）と弾性力（接点から上2目盛り＝3N）</div>
+        </div>
+      </div>
+
+      <!-- (6) ばねの上の板にのせたおもり（重力とちぢんだばねの弾性力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(6) ばねの上の板で支える（2力作図）</span>
+          <span class="diff-tag">基本・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          ばねの上の軽い板に質量 <strong>400 g</strong> の球をのせて静止した。球にはたらく<strong>「重力」と「板が球を支える弾性力」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="112" viewBox="0 0 192 112" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="112" fill="url(#dash16)"/>
+            <rect width="192" height="112" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="48" y1="112" x2="144" y2="112" stroke="#111" stroke-width="2"/>
+            <path d="M96,112 L96,106 L88,101 L104,95 L88,89 L104,83 L96,80" fill="none" stroke="#111" stroke-width="1.3"/>
+            <line x1="68" y1="80" x2="124" y2="80" stroke="#111" stroke-width="2"/>
+            <circle cx="96" cy="64" r="16" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="68" font-size="9.5" fill="#111">球</text>
+            <g class="ans-svg">
+              <!-- 重力（96,64 -> 96,96 = 2マス=4N） -->
+              <circle cx="96" cy="64" r="3" fill="#c9006b"/>
+              <line x1="96" y1="64" x2="96" y2="89" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,96 91,87 101,87" fill="#c9006b"/>
+              <!-- 弾性力（96,80 -> 96,48 = 2マス=4N） -->
+              <circle cx="96" cy="80" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="80" x2="96" y2="55" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,48 91,57 101,57" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">重力（中心から下2目盛り）と弾性力（接点から上2目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (7) ばねはかりにつるされたりんご（2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(7) ばねはかりにつるされたりんご</span>
+          <span class="diff-tag">基本・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          質量 <strong>250 g</strong> のりんごがばねはかりにつるされて静止している。りんごにはたらく<strong>つり合う2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="112" viewBox="0 0 192 112" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="112" fill="url(#dash16)"/>
+            <rect width="192" height="112" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <rect x="88" y="0" width="16" height="24" fill="#e6e9ed" stroke="#111" stroke-width="1.3"/>
+            <path d="M96,24 L96,36 C96,40 92,40 92,37" fill="none" stroke="#111" stroke-width="1.4"/>
+            <circle cx="96" cy="56" r="16" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <line x1="96" y1="36" x2="96" y2="40" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="60" font-size="9.5" fill="#111">りんご</text>
+            <g class="ans-svg">
+              <circle cx="96" cy="56" r="3" fill="#c9006b"/>
+              <line x1="96" y1="56" x2="96" y2="89" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,96 91,87 101,87" fill="#c9006b"/>
+              <circle cx="96" cy="40" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="40" x2="96" y2="7" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,0 91,9 101,9" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">重力（中心から下2.5目盛り）と弾性力（フックとの接点から上2.5目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (8) 床の上の箱（重力と垂直抗力の2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(8) 床の上で静止する箱（2力作図）</span>
+          <span class="diff-tag">基本・重力と垂直抗力</span>
+        </div>
+        <div class="q-statement">
+          床の上に質量 <strong>600 g</strong> の箱が置かれて静止している。箱にはたらく<strong>「重力」と「垂直抗力」の2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="112" viewBox="0 0 192 112" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="112" fill="url(#dash16)"/>
+            <rect width="192" height="112" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="64" x2="176" y2="64" stroke="#111" stroke-width="1.6"/>
+            <rect x="80" y="32" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="120" y="52" font-size="9.5" fill="#111">箱</text>
+            <g class="ans-svg">
+              <!-- 重力（96,48 -> 96,96 = 3マス=6N） -->
+              <circle cx="96" cy="48" r="3" fill="#c9006b"/>
+              <line x1="96" y1="48" x2="96" y2="89" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,96 91,87 101,87" fill="#c9006b"/>
+              <!-- 垂直抗力（96,64 -> 96,16 = 3マス=6N） -->
+              <circle cx="96" cy="64" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="64" x2="96" y2="23" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,16 91,25 101,25" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">重力（箱の中心から下3目盛り）と垂直抗力（底面中心から上3目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (9) 左右のばねで引かれて静止する物体（2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(9) 左右のばねで引かれる物体</span>
+          <span class="diff-tag">標準・2つの弾性力</span>
+        </div>
+        <div class="q-statement">
+          なめらかな机の上で、左右のばねに引かれた物体が静止している。<strong>「右のばねの弾性力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="96" viewBox="0 0 192 96" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="96" fill="url(#dash16)"/>
+            <rect width="192" height="96" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="16" x2="16" y2="80" stroke="#111" stroke-width="1.6"/>
+            <line x1="176" y1="16" x2="176" y2="80" stroke="#111" stroke-width="1.6"/>
+            <!-- 左ばね -->
+            <path d="M16,48 L24,48 L29,40 L37,56 L45,40 L53,56 L61,40 L69,56 L74,48 L80,48" fill="none" stroke="#111" stroke-width="1.3"/>
+            <!-- 物体 (80..112) -->
+            <rect x="80" y="32" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="96" y="51" font-size="9.5" text-anchor="middle" fill="#111">物体</text>
+            <!-- 右ばね -->
+            <path d="M112,48 L120,48 L125,40 L133,56 L141,40 L149,56 L157,40 L165,56 L170,48 L176,48" fill="none" stroke="#111" stroke-width="1.3"/>
+            <!-- 既知：右ばねの力（112,48 -> 160,48 = 3マス） -->
+            <circle cx="112" cy="48" r="2.6" fill="#111"/>
+            <line x1="112" y1="48" x2="153" y2="48" stroke="#111" stroke-width="2"/>
+            <polygon points="160,48 152,44 152,52" fill="#111"/>
+            <!-- 解答：左ばねの力（80,48 -> 32,48 = 3マス） -->
+            <g class="ans-svg">
+              <circle cx="80" cy="48" r="3.2" fill="#c9006b"/>
+              <line x1="80" y1="48" x2="39" y2="48" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="32,48 41,43 41,53" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1.5 N ）</div>
+          <div class="ans-block">左のばねが物体を引く弾性力（左接点から左へ3目盛り＝4.5 N）</div>
+        </div>
+      </div>
+
+      <!-- (10) のびたばねに引かれて静止するおもり（ゴム・ばね＋おもり） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(10) ばねののびから重力を求める</span>
+          <span class="diff-tag">標準・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          1 N で 2 cm のびるばねにおもりをつるすと、ばねが <strong>8 cm</strong> のびて静止した。おもりにはたらく<strong>つり合う2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="96" viewBox="0 0 192 96" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="96" fill="url(#dash16)"/>
+            <rect width="192" height="96" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="64" y1="0" x2="128" y2="0" stroke="#111" stroke-width="2"/>
+            <path d="M96,0 L96,6 L90,10 L102,16 L90,22 L102,28 L96,32" fill="none" stroke="#111" stroke-width="1.3"/>
+            <circle cx="96" cy="48" r="16" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="52" font-size="9.5" fill="#111">おもり</text>
+            <g class="ans-svg">
+              <!-- 重力（96,48 -> 96,80 = 2マス=4N） -->
+              <circle cx="96" cy="48" r="3" fill="#c9006b"/>
+              <line x1="96" y1="48" x2="96" y2="73" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,80 91,71 101,71" fill="#c9006b"/>
+              <!-- 弾性力（96,32 -> 96,0 = 2マス=4N） -->
+              <circle cx="96" cy="32" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="32" x2="96" y2="7" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,0 91,9 101,9" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">8cmのびる力＝4N → 重力（下2目盛り）と弾性力（上2目盛り）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※つり合う2力を1つの図にかくときは、作用点の位置（中心か接点か）を区別しよう！</span>
+    <span>- 2 / 4 -</span>
+  </div>
+</div>
+
+<!-- ==================== 3枚目（B5 3/4）：摩擦力と磁力のつり合い作図(11)〜(16) 6問 ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-7 2つの力がはたらくとき（3枚目）</div>
+      <div class="header-sub">単元3-7 摩擦力・磁力のつり合い作図（6問）</div>
+    </div>
+
+    <div class="sec-title">4．つり合う2力の作図トレーニング③（摩擦力・磁力）</div>
+    <div class="sec-lead">
+      次の(11)〜(16)について、静止している物体にはたらく<strong>指定された力（またはつり合う2力）</strong>を作図しなさい。<strong>作用点（●）の位置</strong>に注意しよう！
+    </div>
+
+    <div class="draw-grid">
+      <!-- (11) 手で押しても動かない箱（押す力と摩擦力の2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(11) 押しても動かない箱（2力作図）</span>
+          <span class="diff-tag">標準・押す力と摩擦力</span>
+        </div>
+        <div class="q-statement">
+          あらい床の上の箱を右向きに <strong>6 N</strong> の力で押したが動かなかった。箱にはたらく<strong>「手が押す力」と「摩擦力」の2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="80" x2="176" y2="80" stroke="#111" stroke-width="1.6"/>
+            <rect x="80" y="48" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="96" y="67" font-size="9.5" text-anchor="middle" fill="#111">箱</text>
+            <!-- 左側の手 -->
+            <path d="M56,72 L70,72 C75,72 78,68 79,60 L79,42 C79,39 80,39 80,42 L80,66 C80,74 76,80 68,80 L56,80" fill="#fff" stroke="#111" stroke-width="1.2"/>
+            <g class="ans-svg">
+              <!-- 手が押す力（80,64 -> 128,64 = 3マス=6N） -->
+              <circle cx="80" cy="64" r="3" fill="#c9006b"/>
+              <line x1="80" y1="64" x2="121" y2="64" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="128,64 119,59 119,69" fill="#c9006b"/>
+              <!-- 摩擦力（96,80 -> 48,80 = 3マス=6N） -->
+              <circle cx="96" cy="80" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="80" x2="55" y2="80" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="48,80 57,75 57,85" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">手が押す力（左側面から右3目盛り）と摩擦力（底面中心から左3目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (12) ばねに引かれて静止するあらい床の箱（弾性力→摩擦力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(12) ばねに引かれて静止する箱</span>
+          <span class="diff-tag">標準・弾性力と摩擦力</span>
+        </div>
+        <div class="q-statement">
+          あらい床の上の箱が、のびたばねに左向きに <strong>4 N</strong> で引かれて静止している。<strong>「ばねの弾性力」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="16" x2="16" y2="80" stroke="#111" stroke-width="1.6"/>
+            <line x1="16" y1="80" x2="176" y2="80" stroke="#111" stroke-width="1.6"/>
+            <path d="M16,64 L24,64 L29,56 L37,72 L45,56 L53,72 L61,56 L69,72 L74,64 L80,64" fill="none" stroke="#111" stroke-width="1.3"/>
+            <rect x="80" y="48" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="96" y="67" font-size="9.5" text-anchor="middle" fill="#111">箱</text>
+            <!-- 既知：弾性力（80,64 -> 16,64 = 4マス=4N） -->
+            <circle cx="80" cy="64" r="2.6" fill="#111"/>
+            <line x1="80" y1="64" x2="23" y2="64" stroke="#111" stroke-width="2"/>
+            <polygon points="16,64 24,60 24,68" fill="#111"/>
+            <!-- 解答：摩擦力（96,80 -> 160,80 = 4マス=4N） -->
+            <g class="ans-svg">
+              <circle cx="96" cy="80" r="3.2" fill="#c9006b"/>
+              <line x1="96" y1="80" x2="153" y2="80" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="160,80 151,75 151,85" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">床から受ける摩擦力（底面中心から右へ4目盛り＝4 N）</div>
+        </div>
+      </div>
+
+      <!-- (13) 棒磁石に引きつけられて静止する鉄球（2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(13) 磁石に引かれて静止する鉄球</span>
+          <span class="diff-tag">標準・磁力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          なめらかな床の上で、ばねにつながれた鉄球が磁石に <strong>3 N</strong> で引かれて静止している。<strong>「磁力」と「弾性力」の2力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="16" x2="16" y2="80" stroke="#111" stroke-width="1.6"/>
+            <line x1="16" y1="80" x2="176" y2="80" stroke="#111" stroke-width="1.6"/>
+            <path d="M16,64 L24,64 L29,56 L37,72 L45,56 L53,72 L61,56 L69,72 L74,64 L80,64" fill="none" stroke="#111" stroke-width="1.3"/>
+            <circle cx="96" cy="64" r="16" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="96" y="42" font-size="9" text-anchor="middle" fill="#111">鉄球</text>
+            <rect x="152" y="52" width="24" height="24" fill="#e6e9ed" stroke="#111" stroke-width="1.3"/>
+            <text x="160" y="68" font-size="9.5" font-weight="bold" fill="#111">N</text>
+            <g class="ans-svg">
+              <!-- 磁力（中心96,64 -> 144,64 = 3マス=3N） -->
+              <circle cx="96" cy="64" r="3" fill="#c9006b"/>
+              <line x1="96" y1="64" x2="137" y2="64" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="144,64 135,59 135,69" fill="#c9006b"/>
+              <!-- 弾性力（接点80,64 -> 32,64 = 3マス=3N） -->
+              <circle cx="80" cy="64" r="3" fill="#1e3a5f"/>
+              <line x1="80" y1="64" x2="39" y2="64" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="32,64 41,59 41,69" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">磁力（鉄球の中心から右3目盛り）と弾性力（左接点から左3目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (14) 冷蔵庫のドアにくっついて静止するマグネット（重力→摩擦力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(14) 壁にくっついて静止するマグネット</span>
+          <span class="diff-tag">標準・重力と摩擦力</span>
+        </div>
+        <div class="q-statement">
+          垂直な鉄の壁にマグネットがくっついて落ちずに静止している。マグネットにはたらく<strong>「重力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <rect x="64" y="0" width="16" height="104" fill="#e6e9ed"/>
+            <line x1="80" y1="0" x2="80" y2="104" stroke="#111" stroke-width="1.6"/>
+            <text x="52" y="20" font-size="9.5" fill="#111">壁</text>
+            <rect x="80" y="32" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="52" font-size="9" fill="#111">マグネット</text>
+            <!-- 既知：重力（中心96,48 -> 96,96 = 3マス） -->
+            <circle cx="96" cy="48" r="2.6" fill="#111"/>
+            <line x1="96" y1="48" x2="96" y2="89" stroke="#111" stroke-width="2"/>
+            <polygon points="96,96 92,88 100,88" fill="#111"/>
+            <!-- 解答：壁からの摩擦力（接面80,48 -> 80,0 = 3マス） -->
+            <g class="ans-svg">
+              <circle cx="80" cy="48" r="3.2" fill="#c9006b"/>
+              <line x1="80" y1="48" x2="80" y2="7" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="80,0 75,9 85,9" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 0.5 N ）</div>
+          <div class="ans-block">壁との間の摩擦力（壁との接面中心から真上へ3目盛り＝1.5 N）</div>
+        </div>
+      </div>
+
+      <!-- (15) ばねの反発と磁力で静止する磁石（2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(15) 磁石と反発してばねを押す台車</span>
+          <span class="diff-tag">標準・磁力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          磁石をのせた台車が、固定磁石と <strong>4 N</strong> で反発してちぢんだばねに押し返されて静止している。台車にはたらく<strong>「磁力」と「弾性力」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="16" y1="80" x2="176" y2="80" stroke="#111" stroke-width="1.5"/>
+            <line x1="176" y1="24" x2="176" y2="80" stroke="#111" stroke-width="1.6"/>
+            <!-- 固定磁石 (16..32) -->
+            <rect x="16" y="48" width="16" height="24" fill="#e6e9ed" stroke="#111" stroke-width="1.3"/>
+            <text x="24" y="64" font-size="9" font-weight="bold" text-anchor="middle" fill="#111">N</text>
+            <!-- 磁石つき台車 (中心 96,64) -->
+            <rect x="80" y="52" width="32" height="20" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="88" y="66" font-size="9" font-weight="bold" fill="#111">N</text>
+            <circle cx="86" cy="76" r="4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+            <circle cx="106" cy="76" r="4" fill="#fff" stroke="#111" stroke-width="1.2"/>
+            <!-- ちぢんだばね (112..176) -->
+            <path d="M112,64 L120,64 L124,56 L128,72 L132,56 L136,72 L140,56 L144,72 L148,56 L152,72 L156,64 L176,64" fill="none" stroke="#111" stroke-width="1.3"/>
+            <g class="ans-svg">
+              <!-- 磁力（中心96,64 -> 128,64 = 2マス=4N） -->
+              <circle cx="96" cy="64" r="3" fill="#c9006b"/>
+              <line x1="96" y1="64" x2="121" y2="64" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="128,64 119,59 119,69" fill="#c9006b"/>
+              <!-- 弾性力（接点112,64 -> 80,64 = 2マス=4N） -->
+              <circle cx="112" cy="64" r="3" fill="#1e3a5f"/>
+              <line x1="112" y1="64" x2="87" y2="64" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="80,64 89,59 89,69" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2 N ）</div>
+          <div class="ans-block">磁力（中心から右2目盛り）と弾性力（右接点から左2目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (16) 天井の磁石に引きつけられて静止するクリップ（糸の力→磁力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(16) 上の磁石に引かれて浮くクリップ</span>
+          <span class="diff-tag">標準・磁力と重力</span>
+        </div>
+        <div class="q-statement">
+          上の棒磁石に引きつけられて空中で静止している軽いクリップ（重さは無視できる）にはたらく<strong>「糸が引く力（黒矢印）」とつり合う力</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <rect x="82" y="0" width="28" height="24" fill="#e6e9ed" stroke="#111" stroke-width="1.3"/>
+            <text x="96" y="17" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#111">N</text>
+            <line x1="64" y1="104" x2="128" y2="104" stroke="#111" stroke-width="2"/>
+            <line x1="96" y1="72" x2="96" y2="104" stroke="#111" stroke-width="1.3"/>
+            <rect x="90" y="56" width="12" height="16" rx="6" fill="none" stroke="#111" stroke-width="1.5"/>
+            <text x="110" y="68" font-size="9.5" fill="#111">クリップ</text>
+            <!-- 既知：糸が引く力（96,72 -> 96,104 = 2マス=2N） -->
+            <circle cx="96" cy="72" r="2.6" fill="#111"/>
+            <line x1="96" y1="72" x2="96" y2="97" stroke="#111" stroke-width="2"/>
+            <polygon points="96,104 92,96 100,96" fill="#111"/>
+            <!-- 解答：磁力（中心96,64 -> 96,32 = 2マス=2N） -->
+            <g class="ans-svg">
+              <circle cx="96" cy="64" r="3.2" fill="#c9006b"/>
+              <line x1="96" y1="64" x2="96" y2="39" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="96,32 91,41 101,41" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">磁石がクリップを引く磁力（クリップの中心から真上へ2目盛り）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※磁力の作用点は「力を受ける物体の中心」、摩擦力の作用点は「触れ合う面の中心」になる！</span>
+    <span>- 3 / 4 -</span>
+  </div>
+</div>
+
+<!-- ==================== 4枚目（B5 4/4）：標準2問＋やや難2問＋総チェック ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：3-7 2つの力がはたらくとき（4枚目）</div>
+      <div class="header-sub">単元3-7 応用・チャレンジ作図＆総チェック</div>
+    </div>
+
+    <!-- 大問5：標準2問＋やや難2問（計4問） -->
+    <div class="sec-title">5．つり合う2力の作図トレーニング④（標準2問 ＋ やや難チャレンジ2問）</div>
+    <div class="sec-lead">
+      (17)(18)は標準問題、(19)(20)はテストで差がつく<strong>やや難</strong>のつり合い作図です。<strong>作用点の位置と力の大きさ</strong>に注意して作図しなさい。
+    </div>
+
+    <div class="draw-grid">
+      <!-- (17) 浮かぶ木片の重力と浮力（2力作図） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(17) 水に浮かぶ木片の2力のつり合い</span>
+          <span class="diff-tag">標準・重力と浮力</span>
+        </div>
+        <div class="q-statement">
+          水に浮かんで静止している質量 <strong>200 g</strong> の木片にはたらく<strong>「重力」と「水から受ける上向きの力（浮力）」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <rect x="16" y="48" width="160" height="48" fill="#eef6fc"/>
+            <line x1="16" y1="48" x2="176" y2="48" stroke="#111" stroke-width="1.3"/>
+            <rect x="76" y="36" width="40" height="24" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="122" y="44" font-size="9.5" fill="#111">木片</text>
+            <g class="ans-svg">
+              <!-- 重力（96,48 -> 96,80 = 2マス=2N） -->
+              <circle cx="96" cy="48" r="3" fill="#c9006b"/>
+              <line x1="96" y1="48" x2="96" y2="73" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,80 91,71 101,71" fill="#c9006b"/>
+              <!-- 浮力（96,48 -> 96,16 = 2マス=2N） -->
+              <line x1="96" y1="48" x2="96" y2="23" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,16 91,25 101,25" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ）</div>
+          <div class="ans-block">重力（中心から下2目盛り）と浮力（中心から上2目盛り）</div>
+        </div>
+      </div>
+
+      <!-- (18) 2本のばねで支える（直列つなぎの弾性力と重力） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(18) 糸とばねでつるされて静止する箱</span>
+          <span class="diff-tag">標準・重力と弾性力</span>
+        </div>
+        <div class="q-statement">
+          重さ <strong>5 N</strong> の箱がばねにつるされて静止している。箱にはたらく<strong>「重力」と「ばねが引く弾性力」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <line x1="64" y1="0" x2="128" y2="0" stroke="#111" stroke-width="2"/>
+            <path d="M96,0 L96,6 L90,10 L102,16 L90,22 L102,28 L96,32" fill="none" stroke="#111" stroke-width="1.3"/>
+            <rect x="80" y="32" width="32" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/>
+            <text x="118" y="52" font-size="9.5" fill="#111">箱</text>
+            <g class="ans-svg">
+              <!-- 重力（96,48 -> 96,88 = 2.5マス=5N） -->
+              <circle cx="96" cy="48" r="3" fill="#c9006b"/>
+              <line x1="96" y1="48" x2="96" y2="81" stroke="#c9006b" stroke-width="2.5"/>
+              <polygon points="96,88 91,79 101,79" fill="#c9006b"/>
+              <!-- 弾性力（96,32 -> 96,0 = 2マス? 1目盛り2.5Nにしよう） -->
+              <circle cx="96" cy="32" r="3" fill="#1e3a5f"/>
+              <line x1="96" y1="32" x2="96" y2="7" stroke="#1e3a5f" stroke-width="2.5"/>
+              <polygon points="96,0 91,9 101,9" fill="#1e3a5f"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 2.5 N ）</div>
+          <div class="ans-block">重力（中心から下2目盛り＝5N）と弾性力（上面接点から上2目盛り＝5N）</div>
+        </div>
+      </div>
+
+      <!-- (19) 斜面上で静止する箱の摩擦力（やや難①） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(19) 斜面上で静止する箱の摩擦力</span>
+          <span class="diff-tag hard">やや難①</span>
+        </div>
+        <div class="q-statement">
+          あらい斜面上で箱が静止している。斜面と平行に下向きにすべり落ちようとする力（黒矢印：2 N）と<strong>つり合う「摩擦力」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <!-- 3:4勾配の斜面 (32,104 -> 160,8) -->
+            <polygon points="32,104 160,8 160,104" fill="#eef2f6" stroke="#111" stroke-width="1.4"/>
+            <!-- 箱（底面中心 96,56） -->
+            <polygon points="83,66 109,46 99,33 73,53" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <text x="118" y="66" font-size="9.5" fill="#111">箱</text>
+            <!-- 既知：斜面下向きの力（中心91,50から(-25.6,+19.2) = 2マス=32px） -->
+            <circle cx="91" cy="50" r="2.5" fill="#111"/>
+            <line x1="91" y1="50" x2="70" y2="66" stroke="#111" stroke-width="2"/>
+            <polygon points="65,69 70,61 75,67" fill="#111"/>
+            <!-- 解答：摩擦力（底面中心96,56から斜面上向き(+25.6,-19.2) -> 122,37） -->
+            <g class="ans-svg">
+              <circle cx="96" cy="56" r="3.2" fill="#c9006b"/>
+              <line x1="96" y1="56" x2="117" y2="40" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="122,37 112,39 117,45" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ／ 斜めに2目盛り分 ）</div>
+          <div class="ans-block">作用点：箱と斜面の接面中心 ／ 斜面に平行に上向き2目盛り</div>
+        </div>
+      </div>
+
+      <!-- (20) 斜面上でばねに引かれて静止する台車（やや難②） -->
+      <div class="draw-card">
+        <div class="draw-head">
+          <span>(20) 斜面でばねに引かれて静止する台車</span>
+          <span class="diff-tag hard">やや難②</span>
+        </div>
+        <div class="q-statement">
+          なめらかな斜面上で、ばねに引かれた台車が静止している。斜面下向きにすべり落ちようとする力（黒矢印：3 N）と<strong>つり合う「ばねの弾性力」</strong>を作図しなさい。
+        </div>
+        <div class="grid-wrap">
+          <svg width="192" height="104" viewBox="0 0 192 104" xmlns="http://www.w3.org/2000/svg">
+            <rect width="192" height="104" fill="url(#dash16)"/>
+            <rect width="192" height="104" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="2.5,2"/>
+            <!-- 3:4勾配の斜面 (32,104 -> 160,8) -->
+            <polygon points="32,104 160,8 160,104" fill="#eef2f6" stroke="#111" stroke-width="1.4"/>
+            <!-- 上部の壁とばね (160,8から斜め左下 109,46へ) -->
+            <line x1="154" y1="0" x2="166" y2="16" stroke="#111" stroke-width="2"/>
+            <line x1="160" y1="8" x2="109" y2="46" stroke="#111" stroke-width="1.3" stroke-dasharray="3,2"/>
+            <text x="128" y="20" font-size="9" fill="#111">ばね</text>
+            <!-- 台車（右上端 109,46） -->
+            <polygon points="83,66 109,46 99,33 73,53" fill="#fff" stroke="#111" stroke-width="1.3"/>
+            <circle cx="88" cy="65" r="3" fill="#fff" stroke="#111" stroke-width="1.1"/>
+            <circle cx="104" cy="53" r="3" fill="#fff" stroke="#111" stroke-width="1.1"/>
+            <!-- 既知：斜面下向きの力（中心91,50から3マス=48px -> 53,79） -->
+            <circle cx="91" cy="50" r="2.5" fill="#111"/>
+            <line x1="91" y1="50" x2="59" y2="74" stroke="#111" stroke-width="2"/>
+            <polygon points="53,79 58,70 63,77" fill="#111"/>
+            <!-- 解答：ばねの弾性力（右端接点104,40から斜面上向き3マス=48px -> 142,11） -->
+            <g class="ans-svg">
+              <circle cx="104" cy="40" r="3.2" fill="#c9006b"/>
+              <line x1="104" y1="40" x2="136" y2="16" stroke="#c9006b" stroke-width="2.6"/>
+              <polygon points="142,11 132,14 137,20" fill="#c9006b"/>
+            </g>
+          </svg>
+          <div class="scale-caption">（ 1目盛りは 1 N ／ 斜めに3目盛り分 ）</div>
+          <div class="ans-block">作用点：ばねと台車の接点 ／ 斜面に平行に上向き3目盛り</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問6：2力のつり合いひっかけ＆総チェック -->
+    <div class="sec-title">6．単元3-7 テスト頻出！ひっかけ対比＆総チェック</div>
+    <div class="mini-box">
+      <div style="margin-bottom:3px;">
+        <strong>(1) つり合う力の見分け方：</strong>床の上に重さ 8 N の箱が静止しているとき、<strong>「箱にはたらく重力」とつり合いの関係にある力</strong>はどれか。
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:0 4px; margin-bottom:4px;">
+        <span>ア：箱が床を押す力　　イ：床が箱を押し返す垂直抗力　　ウ：箱が地球を引く力</span>
+        <span style="font-weight:bold;">［<span class="ans-slot"><span class="ans">イ</span></span>］</span>
+      </div>
+      <div>
+        <strong>(2) つり合わない理由の記述：</strong>長方形の板の「右上」と「左下」に糸をつけ、同じ大きさで反対向きに引いたところ、板は回転した。つり合わなかった理由を「作用線（同一直線）」という言葉を使って書きなさい。
+      </div>
+      <div class="writing-line">
+        <span class="ans">2つの力の作用線がずれていて、同一直線上にないから。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※単元3-7「2つの力のつり合い」全20問完了！作用点と矢印の長さをもう一度見直そう！</span>
+    <span>- 4 / 4 -</span>
+  </div>
+</div>
+
+</body>
+</html>

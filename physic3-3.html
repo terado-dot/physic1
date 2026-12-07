@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：質量と重さ・ばねののびのグラフ（B5両面）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 9mm 10mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #eef2f5;
+    font-size: 9.8pt;
+    line-height: 1.42;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（182mm x 257mm） */
+  .page {
+    width: 182mm;
+    min-height: 257mm;
+    margin: 16px auto;
+    padding: 9mm 10mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 13pt;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 8.8pt;
+    color: #444;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+    font-size: 9.5pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sec-title {
+    font-size: 10.3pt;
+    font-weight: bold;
+    background: #f0f3f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 3px 8px;
+    margin: 6px 0 5px 0;
+  }
+  .sec-lead {
+    font-size: 9.3pt;
+    margin-bottom: 6px;
+  }
+
+  /* 2カラム問題グリッド（大問1用） */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 14px;
+    margin-bottom: 8px;
+  }
+  .q-card {
+    border-bottom: 1px dotted #bbb;
+    padding: 3px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 9.4pt;
+  }
+  .q-card .num {
+    font-weight: bold;
+    margin-right: 4px;
+  }
+  .q-card .ans-box {
+    font-weight: bold;
+    white-space: nowrap;
+    margin-left: 6px;
+  }
+
+  /* 通常問題行 */
+  .q-row {
+    margin-bottom: 6px;
+    font-size: 9.4pt;
+  }
+  .q-row-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+    font-size: 9.4pt;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 3px;
+  }
+  .writing-line {
+    border: 1px solid #888;
+    border-radius: 3px;
+    padding: 5px 8px;
+    min-height: 36px;
+    margin-top: 3px;
+    background: #fcfcfc;
+    font-size: 9pt;
+  }
+
+  /* データテーブル */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 9.2pt;
+    text-align: center;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #333;
+    padding: 4px 5px;
+  }
+  table.data-table th {
+    background: #eef2f6;
+    font-weight: bold;
+  }
+  table.data-table td.row-head {
+    background: #f7f9fb;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 8px;
+    width: 31%;
+  }
+
+  /* グラフ＆設問レイアウト */
+  .graph-area-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 4px;
+  }
+  .graph-box {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .graph-questions {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  /* 解答表示制御 */
+  .ans {
+    display: none;
+    color: #d00;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+  .ans-svg {
+    display: none;
+  }
+  body.show-answers .ans-svg {
+    display: block;
+  }
+
+  .footer-note {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #aaa;
+    font-size: 8.2pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      min-height: auto;
+      height: 239mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（赤字解答・模範グラフ）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・両面設定）</button>
+  <span class="hint">※印刷設定で用紙サイズを「B5」、両面印刷を「長辺とじ」に設定してください。</span>
+</div>
+
+<!-- ==================== 表面：質量と重力(N)の変換 ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：質量と重さ・フックの法則（表面）</div>
+      <div class="header-sub">単元3-3 力の大きさの表し方</div>
+    </div>
+
+    <div class="name-box">
+      <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+      <span>確認：　　　 / 16</span>
+    </div>
+
+    <!-- 大問1 -->
+    <div class="sec-title">1．質量（g・kg）を重力の大きさ（N）に変換しよう</div>
+    <div class="sec-lead">
+      地球上で質量 <strong>100 g</strong> の物体にはたらく重力の大きさを <strong>1 N</strong> として、次の(1)〜(8)の物体にはたらく重力の大きさは何 N か答えなさい。
+    </div>
+
+    <div class="grid-2col">
+      <div class="q-card">
+        <span><span class="num">(1)</span>質量 200 g のりんご</span>
+        <span class="ans-box">［　<span class="ans">2</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(2)</span>質量 50 g の消しゴム</span>
+        <span class="ans-box">［　<span class="ans">0.5</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(3)</span>質量 350 g のペットボトル</span>
+        <span class="ans-box">［　<span class="ans">3.5</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(4)</span>質量 25 g の単3電池</span>
+        <span class="ans-box">［　<span class="ans">0.25</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(5)</span>質量 1 kg の辞書</span>
+        <span class="ans-box">［　<span class="ans">10</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(6)</span>質量 2.4 kg のノートパソコン</span>
+        <span class="ans-box">［　<span class="ans">24</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(7)</span>質量 0.8 kg の水筒</span>
+        <span class="ans-box">［　<span class="ans">8</span>　N ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(8)</span>質量 45 kg の生徒</span>
+        <span class="ans-box">［　<span class="ans">450</span>　N ］</span>
+      </div>
+    </div>
+
+    <!-- 大問2 -->
+    <div class="sec-title">2．重力の大きさ（N）から質量（g・kg）を求めよう</div>
+    <div class="sec-lead">
+      地球上で 100 g の物体にはたらく重力を 1 N とするとき、次の(1)〜(4)の物体の質量を求めなさい。
+    </div>
+
+    <div class="grid-2col">
+      <div class="q-card">
+        <span><span class="num">(1)</span>重力が 4 N の物体は何 g か。</span>
+        <span class="ans-box">［　<span class="ans">400</span>　g ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(2)</span>重力が 0.3 N の物体は何 g か。</span>
+        <span class="ans-box">［　<span class="ans">30</span>　g ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(3)</span>重力が 12 N の物体は何 kg か。</span>
+        <span class="ans-box">［　<span class="ans">1.2</span>　kg ］</span>
+      </div>
+      <div class="q-card">
+        <span><span class="num">(4)</span>重力が 6.5 N の物体は何 g か。</span>
+        <span class="ans-box">［　<span class="ans">650</span>　g ］</span>
+      </div>
+    </div>
+
+    <!-- 大問3 -->
+    <div class="sec-title">3．地球と月面での「質量」と「重さ」の違い（重要！）</div>
+    <div class="sec-lead">
+      地球上で質量が <strong>600 g</strong> の鉄球がある。重力が地球の <strong>1/6</strong> である月面にこの鉄球と、ばねばかり・上皿てんびんを持っていった。地球上で 100 g の物体にはたらく重力を 1 N として、次の問いに答えなさい。
+    </div>
+
+    <div class="q-row-flex">
+      <span><strong>(1)</strong> この鉄球にはたらく、<strong>地球上での重さ</strong>は何 N か。</span>
+      <span>［　<span class="ans">6</span>　N ］</span>
+    </div>
+    <div class="q-row-flex">
+      <span><strong>(2)</strong> 月面で鉄球をばねばかりにつるしたとき、<strong>月面での重さ</strong>は何 N を示すか。</span>
+      <span>［　<span class="ans">1</span>　N ］</span>
+    </div>
+    <div class="q-row-flex">
+      <span><strong>(3)</strong> 月面で上皿てんびんを使って測った、鉄球の<strong>質量</strong>は何 g か。</span>
+      <span>［　<span class="ans">600</span>　g ］</span>
+    </div>
+    <div class="q-row">
+      <div><strong>(4)</strong> (3)の答えになる理由を、「分銅にはたらく重力」という言葉を使って簡潔に書きなさい。</div>
+      <div class="writing-line">
+        <span class="ans">月面では鉄球にはたらく重力が1/6になるが、分銅にはたらく重力も同じように1/6になり、地球上と同じ質量の分銅とつり合うから。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※裏面は「表からグラフをかく問題」です。定規を用意しよう！</span>
+    <span>- 1 / 2 -</span>
+  </div>
+</div>
+
+<!-- ==================== 裏面：表からグラフを書く問題 ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：表からグラフをかく（裏面）</div>
+      <div class="header-sub">単元3-3 フックの法則とグラフ</div>
+    </div>
+
+    <!-- 大問4 -->
+    <div class="sec-title">4．実験結果の表から、力の大きさとばねののびのグラフをかこう</div>
+    <div class="sec-lead">
+      2種類のばねA・ばねBについて、1個 <strong>50 g</strong> のおもりを1個ずつ増やしてつるし、それぞれのばねののびをはかった。下の表はその結果である。（地球上で質量 100 g の物体にはたらく重力を <strong>1 N</strong> とする）
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding-left:8px;">おもりの数［個］</th>
+          <th>0個</th>
+          <th>1個</th>
+          <th>2個</th>
+          <th>3個</th>
+          <th>4個</th>
+          <th>5個</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-head">力の大きさ［N］</td>
+          <td>0</td>
+          <td><span class="ans">0.5</span></td>
+          <td><span class="ans">1.0</span></td>
+          <td><span class="ans">1.5</span></td>
+          <td><span class="ans">2.0</span></td>
+          <td><span class="ans">2.5</span></td>
+        </tr>
+        <tr>
+          <td class="row-head">ばねAののび［cm］</td>
+          <td>0</td>
+          <td>5.0</td>
+          <td>10.2</td>
+          <td>15.0</td>
+          <td>19.8</td>
+          <td>25.0</td>
+        </tr>
+        <tr>
+          <td class="row-head">ばねBののび［cm］</td>
+          <td>0</td>
+          <td>1.8</td>
+          <td>4.1</td>
+          <td>6.0</td>
+          <td>8.1</td>
+          <td>10.0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="graph-area-wrap">
+      <!-- SVGグラフ用紙 (横:0〜2.5N, 縦:0〜25.0cm) -->
+      <div class="graph-box">
+        <svg width="265" height="260" viewBox="0 0 265 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- 背景 -->
+          <rect x="45" y="20" width="200" height="200" fill="#fff" stroke="#222" stroke-width="1.5"/>
+
+          <!-- 補助グリッド線（細かいマス目：横25分割=0.1N刻み、縦25分割=1.0cm刻み） -->
+          <g stroke="#d5dce2" stroke-width="0.6">
+            <!-- 縦細線 (8pxごと = 0.1N) -->
+            <line x1="53" y1="20" x2="53" y2="220"/><line x1="61" y1="20" x2="61" y2="220"/>
+            <line x1="69" y1="20" x2="69" y2="220"/><line x1="77" y1="20" x2="77" y2="220"/>
+            <line x1="93" y1="20" x2="93" y2="220"/><line x1="101" y1="20" x2="101" y2="220"/>
+            <line x1="109" y1="20" x2="109" y2="220"/><line x1="117" y1="20" x2="117" y2="220"/>
+            <line x1="133" y1="20" x2="133" y2="220"/><line x1="141" y1="20" x2="141" y2="220"/>
+            <line x1="149" y1="20" x2="149" y2="220"/><line x1="157" y1="20" x2="157" y2="220"/>
+            <line x1="173" y1="20" x2="173" y2="220"/><line x1="181" y1="20" x2="181" y2="220"/>
+            <line x1="189" y1="20" x2="189" y2="220"/><line x1="197" y1="20" x2="197" y2="220"/>
+            <line x1="213" y1="20" x2="213" y2="220"/><line x1="221" y1="20" x2="221" y2="220"/>
+            <line x1="229" y1="20" x2="229" y2="220"/><line x1="237" y1="20" x2="237" y2="220"/>
+            <!-- 横細線 (8pxごと = 1.0cm) -->
+            <line x1="45" y1="28" x2="245" y2="28"/><line x1="45" y1="36" x2="245" y2="36"/>
+            <line x1="45" y1="44" x2="245" y2="44"/><line x1="45" y1="52" x2="245" y2="52"/>
+            <line x1="45" y1="68" x2="245" y2="68"/><line x1="45" y1="76" x2="245" y2="76"/>
+            <line x1="45" y1="84" x2="245" y2="84"/><line x1="45" y1="92" x2="245" y2="92"/>
+            <line x1="45" y1="108" x2="245" y2="108"/><line x1="45" y1="116" x2="245" y2="116"/>
+            <line x1="45" y1="124" x2="245" y2="124"/><line x1="45" y1="132" x2="245" y2="132"/>
+            <line x1="45" y1="148" x2="245" y2="148"/><line x1="45" y1="156" x2="245" y2="156"/>
+            <line x1="45" y1="164" x2="245" y2="164"/><line x1="45" y1="172" x2="245" y2="172"/>
+            <line x1="45" y1="188" x2="245" y2="188"/><line x1="45" y1="196" x2="245" y2="196"/>
+            <line x1="45" y1="204" x2="245" y2="204"/><line x1="45" y1="212" x2="245" y2="212"/>
+          </g>
+
+          <!-- 主グリッド線（40pxごと = 0.5N / 5.0cm） -->
+          <g stroke="#777" stroke-width="1.0">
+            <line x1="85" y1="20" x2="85" y2="220"/>
+            <line x1="125" y1="20" x2="125" y2="220"/>
+            <line x1="165" y1="20" x2="165" y2="220"/>
+            <line x1="205" y1="20" x2="205" y2="220"/>
+
+            <line x1="45" y1="60" x2="245" y2="60"/>
+            <line x1="45" y1="100" x2="245" y2="100"/>
+            <line x1="45" y1="140" x2="245" y2="140"/>
+            <line x1="45" y1="180" x2="245" y2="180"/>
+          </g>
+
+          <!-- 縦軸ラベル -->
+          <g font-size="9.5" fill="#111" text-anchor="end">
+            <text x="41" y="13" font-size="9.5" font-weight="bold">［cm］</text>
+            <text x="41" y="24">25.0</text>
+            <text x="41" y="64">20.0</text>
+            <text x="41" y="104">15.0</text>
+            <text x="41" y="144">10.0</text>
+            <text x="41" y="184">5.0</text>
+            <text x="41" y="224">0</text>
+          </g>
+          <!-- 縦軸タイトル（縦書き風） -->
+          <g font-size="10" font-weight="bold" fill="#111" text-anchor="middle">
+            <text x="12" y="92">ば</text>
+            <text x="12" y="105">ね</text>
+            <text x="12" y="118">の</text>
+            <text x="12" y="131">の</text>
+            <text x="12" y="144">び</text>
+          </g>
+
+          <!-- 横軸ラベル -->
+          <g font-size="9.5" fill="#111" text-anchor="middle">
+            <text x="45" y="233">0</text>
+            <text x="85" y="233">0.5</text>
+            <text x="125" y="233">1.0</text>
+            <text x="165" y="233">1.5</text>
+            <text x="205" y="233">2.0</text>
+            <text x="245" y="233">2.5</text>
+            <text x="145" y="250" font-size="10" font-weight="bold">力の大きさ［N］</text>
+          </g>
+
+          <!-- 模範解答グラフ（先生用表示時のみ出現） -->
+          <g class="ans-svg">
+            <!-- ばねA 直線 (0,0)-(2.5, 25.0) => (45,220)-(245,20) -->
+            <line x1="45" y1="220" x2="245" y2="20" stroke="#d00" stroke-width="2"/>
+            <!-- ばねA プロット点: (0,0), (0.5,5.0), (1.0,10.2), (1.5,15.0), (2.0,19.8), (2.5,25.0) -->
+            <circle cx="45" cy="220" r="3" fill="#d00"/>
+            <circle cx="85" cy="180" r="3" fill="#d00"/>
+            <circle cx="125" cy="138.4" r="3" fill="#d00"/>
+            <circle cx="165" cy="100" r="3" fill="#d00"/>
+            <circle cx="205" cy="61.6" r="3" fill="#d00"/>
+            <circle cx="245" cy="20" r="3" fill="#d00"/>
+            <text x="145" y="75" font-size="10" font-weight="bold" fill="#d00">ばねA</text>
+
+            <!-- ばねB 直線 (0,0)-(2.5, 10.0) => (45,220)-(245,140) -->
+            <line x1="45" y1="220" x2="245" y2="140" stroke="#0066cc" stroke-width="2"/>
+            <!-- ばねB プロット点: (0,0), (0.5,1.8), (1.0,4.1), (1.5,6.0), (2.0,8.1), (2.5,10.0) -->
+            <circle cx="45" cy="220" r="3" fill="#0066cc"/>
+            <circle cx="85" cy="205.6" r="3" fill="#0066cc"/>
+            <circle cx="125" cy="187.2" r="3" fill="#0066cc"/>
+            <circle cx="165" cy="172" r="3" fill="#0066cc"/>
+            <circle cx="205" cy="155.2" r="3" fill="#0066cc"/>
+            <circle cx="245" cy="140" r="3" fill="#0066cc"/>
+            <text x="200" y="177" font-size="10" font-weight="bold" fill="#0066cc">ばねB</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- グラフ右側の設問 -->
+      <div class="graph-questions">
+        <div class="q-row">
+          <strong>(1)</strong> 上の表の「力の大きさ［N］」の空らんをすべてうめなさい。
+        </div>
+        <div class="q-row">
+          <strong>(2)</strong> ばねAとばねBの実験結果を、左のグラフにそれぞれ<strong>点（●）</strong>でかき入れ、定規を使って<strong>原点を通る直線</strong>を引きなさい。また、それぞれの直線に「ばねA」「ばねB」と書きなさい。
+        </div>
+        <div class="q-row">
+          <strong>(3)</strong> このグラフからわかる、「ばねののびは、ばねを引く力の大きさに比例する」という法則を何というか。
+          <div style="text-align:right; margin-top:2px;">［　<span class="ans">フックの法則</span>　］</div>
+        </div>
+        <div class="q-row">
+          <strong>(4)</strong> <strong>ばねA</strong>に 1.8 N の力を加えて引くと、ばねののびは何 cm になるか。
+          <div style="text-align:right; margin-top:2px;">［　<span class="ans">18</span>　cm ］</div>
+        </div>
+        <div class="q-row">
+          <strong>(5)</strong> <strong>ばねB</strong>に質量 400 g のおもりをつるすと、ばねののびは何 cm になるか。
+          <div style="text-align:right; margin-top:2px;">［　<span class="ans">16</span>　cm ］</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問5（追加のグラフ練習） -->
+    <div class="sec-title">5．練習問題：ばねの全体の長さから「のび」を求めてグラフをかこう</div>
+    <div class="sec-lead">
+      ばねCに <strong>20 g</strong> のおもりを1個ずつ増やしてつるし、<strong>ばねの全体の長さ</strong>をはかったところ、下の表のようになった。①表の空らんをうめ、②右のグラフにばねCのグラフをかきなさい。
+    </div>
+
+    <div class="graph-area-wrap" style="align-items:center;">
+      <div style="flex-grow:1;">
+        <table class="data-table" style="margin:0;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding-left:6px;">おもりの数［個］</th>
+              <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-head">力の大きさ［N］</td>
+              <td>0</td>
+              <td><span class="ans">0.2</span></td>
+              <td><span class="ans">0.4</span></td>
+              <td><span class="ans">0.6</span></td>
+              <td><span class="ans">0.8</span></td>
+              <td><span class="ans">1.0</span></td>
+            </tr>
+            <tr>
+              <td class="row-head">全体の長さ［cm］</td>
+              <td>8.0</td><td>9.5</td><td>11.0</td><td>12.5</td><td>14.0</td><td>15.5</td>
+            </tr>
+            <tr>
+              <td class="row-head">ばねののび［cm］</td>
+              <td>0</td>
+              <td><span class="ans">1.5</span></td>
+              <td><span class="ans">3.0</span></td>
+              <td><span class="ans">4.5</span></td>
+              <td><span class="ans">6.0</span></td>
+              <td><span class="ans">7.5</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ミニグラフ (横:0〜1.0N, 縦:0〜8.0cm) -->
+      <div class="graph-box">
+        <svg width="175" height="145" viewBox="0 0 175 145" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="12" width="125" height="104" fill="#fff" stroke="#222" stroke-width="1.3"/>
+          <!-- グリッド（横5分割=25px=0.2N、縦8分割=13px=1.0cm） -->
+          <g stroke="#ccc" stroke-width="0.7">
+            <line x1="60" y1="12" x2="60" y2="116"/>
+            <line x1="85" y1="12" x2="85" y2="116"/>
+            <line x1="110" y1="12" x2="110" y2="116"/>
+            <line x1="135" y1="12" x2="135" y2="116"/>
+
+            <line x1="35" y1="25" x2="160" y2="25"/>
+            <line x1="35" y1="38" x2="160" y2="38"/>
+            <line x1="35" y1="51" x2="160" y2="51"/>
+            <line x1="35" y1="64" x2="160" y2="64"/>
+            <line x1="35" y1="77" x2="160" y2="77"/>
+            <line x1="35" y1="90" x2="160" y2="90"/>
+            <line x1="35" y1="103" x2="160" y2="103"/>
+          </g>
+          <g font-size="8" fill="#111" text-anchor="end">
+            <text x="32" y="10" font-weight="bold">［cm］</text>
+            <text x="32" y="15">8.0</text>
+            <text x="32" y="41">6.0</text>
+            <text x="32" y="67">4.0</text>
+            <text x="32" y="93">2.0</text>
+            <text x="32" y="119">0</text>
+          </g>
+          <g font-size="8" fill="#111" text-anchor="middle">
+            <text x="35" y="127">0</text>
+            <text x="60" y="127">0.2</text>
+            <text x="85" y="127">0.4</text>
+            <text x="110" y="127">0.6</text>
+            <text x="135" y="127">0.8</text>
+            <text x="160" y="127">1.0</text>
+            <text x="98" y="140" font-weight="bold">力の大きさ［N］</text>
+          </g>
+          <!-- 模範解答（ばねC: (0,0)〜(1.0, 7.5) => (35,116)〜(160, 18.5)） -->
+          <g class="ans-svg">
+            <line x1="35" y1="116" x2="160" y2="18.5" stroke="#d00" stroke-width="1.8"/>
+            <circle cx="35" cy="116" r="2.5" fill="#d00"/>
+            <circle cx="60" cy="96.5" r="2.5" fill="#d00"/>
+            <circle cx="85" cy="77" r="2.5" fill="#d00"/>
+            <circle cx="110" cy="57.5" r="2.5" fill="#d00"/>
+            <circle cx="135" cy="38" r="2.5" fill="#d00"/>
+            <circle cx="160" cy="18.5" r="2.5" fill="#d00"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※実験の誤差を含む点は、すべての点の近くを通る1本の直線を引こう！</span>
+    <span>- 2 / 2 -</span>
+  </div>
+</div>
+
+</body>
+</html>

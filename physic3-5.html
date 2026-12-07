@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：重力と質量・これまでの総復習（B5両面）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 9mm 10mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #eef2f5;
+    font-size: 9.4pt;
+    line-height: 1.40;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（182mm x 257mm） */
+  .page {
+    width: 182mm;
+    min-height: 257mm;
+    margin: 16px auto;
+    padding: 9mm 10mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 12.4pt;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 8.6pt;
+    color: #444;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    font-size: 9.3pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .part-banner {
+    background: #1e3a5f;
+    color: #fff;
+    font-size: 9.8pt;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .sec-title {
+    font-size: 9.9pt;
+    font-weight: bold;
+    background: #f0f3f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 2.5px 8px;
+    margin: 5px 0 4px 0;
+  }
+  .sec-lead {
+    font-size: 9.0pt;
+    margin-bottom: 4px;
+  }
+
+  /* 比較テーブル（大問1） */
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5px;
+    font-size: 9.0pt;
+  }
+  table.comp-table th, table.comp-table td {
+    border: 1px solid #333;
+    padding: 3.5px 6px;
+    text-align: center;
+  }
+  table.comp-table th {
+    background: #eef2f6;
+    font-weight: bold;
+  }
+  table.comp-table td.item-col {
+    background: #f8f9fb;
+    font-weight: bold;
+    width: 24%;
+  }
+  table.comp-table td.val-col {
+    width: 38%;
+  }
+
+  .word-bank {
+    border: 1.2px solid #444;
+    border-radius: 3px;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    background: #fafafa;
+    font-size: 8.7pt;
+    line-height: 1.45;
+  }
+  .word-bank span {
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .blank-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px 6px;
+    font-size: 9.1pt;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: center;
+  }
+
+  /* 解答欄［ ］の幅を広げる専用クラス */
+  .ans-slot {
+    display: inline-block;
+    min-width: 2.4em;
+    text-align: center;
+    padding: 0 3px;
+  }
+  .ans-slot-md {
+    display: inline-block;
+    min-width: 3.6em;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .ans-slot-lg {
+    display: inline-block;
+    min-width: 4.5em;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  /* 大問2：正誤・訂正問題 */
+  .tf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+    margin-bottom: 5px;
+  }
+  .tf-item {
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 3.5px;
+    font-size: 8.9pt;
+  }
+  .tf-item:last-child {
+    border-bottom: none;
+  }
+  .tf-statement u {
+    text-decoration-thickness: 1.2px;
+    text-underline-offset: 2px;
+  }
+  .tf-ans-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 8.8pt;
+  }
+  .tf-fix-blank {
+    display: inline-block;
+    min-width: 210px;
+    border-bottom: 1px solid #555;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  /* 大問3：思考力・記述 */
+  .q-row-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3.5px;
+    font-size: 8.9pt;
+  }
+  .writing-line {
+    border: 1px solid #888;
+    border-radius: 3px;
+    padding: 4px 8px;
+    min-height: 34px;
+    margin-top: 2px;
+    background: #fcfcfc;
+    font-size: 8.8pt;
+  }
+
+  /* 大問4：総復習4-1 */
+  .rev4-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    margin-bottom: 3px;
+  }
+  .rev4-item {
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 2.5px;
+    font-size: 8.8pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .rev4-ans {
+    white-space: nowrap;
+    font-weight: bold;
+    font-size: 8.8pt;
+  }
+
+  /* 大問5：データテーブル */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0 4px 0;
+    font-size: 8.8pt;
+    text-align: center;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #333;
+    padding: 2.5px 4px;
+  }
+  table.data-table th {
+    background: #eef2f6;
+  }
+  table.data-table td.row-head {
+    background: #f7f9fb;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 8px;
+    width: 34%;
+  }
+
+  /* 大問6：並列・直列カード（上図・下テキスト配置） */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin-top: 4px;
+  }
+  .spring-card {
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 5px 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .spring-card-head {
+    font-weight: bold;
+    font-size: 9.0pt;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+  }
+  .spring-body-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-grow: 1;
+  }
+  .spring-fig-top {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: #fafbfd;
+    border: 1px solid #e5e9ef;
+    border-radius: 3px;
+    padding: 3px 0;
+  }
+  .spring-q {
+    width: 100%;
+    flex-grow: 1;
+    font-size: 8.7pt;
+    line-height: 1.38;
+  }
+
+  /* 解答表示制御 */
+  .ans {
+    display: none;
+    color: #d00;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+  .ans-block {
+    display: none;
+    color: #d00;
+    font-weight: bold;
+  }
+  body.show-answers .ans-block {
+    display: block;
+  }
+
+  .footer-note {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #aaa;
+    font-size: 8.1pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      min-height: auto;
+      height: 239mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（赤字解答・解説）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・両面設定）</button>
+  <span class="hint">※印刷設定で用紙サイズを「B5」、両面印刷を「長辺とじ」に設定してください。</span>
+</div>
+
+<!-- ==================== 表面：第1部 重力と質量の違い ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：重力と質量・これまでの総復習（表面）</div>
+      <div class="header-sub">単元3-5 重力と質量</div>
+    </div>
+
+    <div class="name-box">
+      <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+      <span>確認：　　　 / 25</span>
+    </div>
+
+    <div class="part-banner">【第1部】「重力（重さ）」と「質量」の違いをマスターしよう</div>
+
+    <!-- 大問1 -->
+    <div class="sec-title">1．基本用語と性質の整理（穴埋め・比較）</div>
+    <div class="sec-lead">
+      「重さ（重力）」と「質量」の違いについて、次の表の（ ① ）〜（ ⑧ ）にあてはまる語句や記号を下の【語群】から選びなさい。
+    </div>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>重さ（重力）</th>
+          <th>質量</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="item-col">意味</td>
+          <td class="val-col">地球などが物体を（ ① ）大きさ</td>
+          <td class="val-col">（ ② ）の量</td>
+        </tr>
+        <tr>
+          <td class="item-col">単位</td>
+          <td class="val-col">（ ③ ）</td>
+          <td class="val-col">（ ④ ）</td>
+        </tr>
+        <tr>
+          <td class="item-col">はかる道具</td>
+          <td class="val-col">（ ⑤ ）</td>
+          <td class="val-col">（ ⑥ ）・電子てんびん</td>
+        </tr>
+        <tr>
+          <td class="item-col">月面での値</td>
+          <td class="val-col">地球上の（ ⑦ ）になる</td>
+          <td class="val-col">地球上と（ ⑧ ）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="word-bank">
+      <strong>【語群】</strong>
+      <span><strong>ア</strong>：g や kg</span>
+      <span><strong>イ</strong>：N（ニュートン）</span>
+      <span><strong>ウ</strong>：変わらない</span>
+      <span><strong>エ</strong>：1/6</span>
+      <span><strong>オ</strong>：6倍</span>
+      <span><strong>カ</strong>：ばねばかり</span>
+      <span><strong>キ</strong>：上皿てんびん</span>
+      <span><strong>ク</strong>：中心に向かって引く力の</span>
+      <span><strong>ケ</strong>：物質そのもの</span>
+    </div>
+
+    <div class="blank-grid-4">
+      <div>①［<span class="ans-slot"><span class="ans">ク</span></span>］</div>
+      <div>②［<span class="ans-slot"><span class="ans">ケ</span></span>］</div>
+      <div>③［<span class="ans-slot"><span class="ans">イ</span></span>］</div>
+      <div>④［<span class="ans-slot"><span class="ans">ア</span></span>］</div>
+      <div>⑤［<span class="ans-slot"><span class="ans">カ</span></span>］</div>
+      <div>⑥［<span class="ans-slot"><span class="ans">キ</span></span>］</div>
+      <div>⑦［<span class="ans-slot"><span class="ans">エ</span></span>］</div>
+      <div>⑧［<span class="ans-slot"><span class="ans">ウ</span></span>］</div>
+    </div>
+
+    <!-- 大問2 -->
+    <div class="sec-title">2．考え方の違いを問う正誤・訂正問題</div>
+    <div class="sec-lead">
+      次の(1)〜(6)の文について、正しいものには <strong>○</strong>、まちがっているものには <strong>×</strong> を書きなさい。また、<strong>×</strong> のものは下線部を正しく直しなさい。
+    </div>
+
+    <div class="tf-list">
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(1)</strong> 地球上で質量 300 g のリンゴを月面に持っていくと、リンゴそのものの量が減るため、質量は <u>50 g になる</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">×</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"><span class="ans">変わらない（300 g のまま）</span></span></span>
+        </div>
+      </div>
+
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(2)</strong> 地球上で重さが 6 N の物体を月面に持っていくと、ばねばかりで測ったときの値は <u>1 N を示す</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">○</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"></span></span>
+        </div>
+      </div>
+
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(3)</strong> 重力がほとんどはたらかない無重力状態の宇宙船の中では、物の<u>「質量」も 0 g になる</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">×</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"><span class="ans">「重さ（重力）」が 0 N になる</span></span></span>
+        </div>
+      </div>
+
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(4)</strong> 標高が非常に高い山の頂上では、地球の中心からの距離がわずかに遠くなるため、平地よりも<u>重力の大きさが少し小さくなる</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">○</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"></span></span>
+        </div>
+      </div>
+
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(5)</strong> 上皿てんびんで質量をはかるときは、物体と分銅の両方に同じ割合で重力がはたらいてつり合うため、<u>月面でも地球上と同じ結果が得られる</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">○</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"></span></span>
+        </div>
+      </div>
+
+      <div class="tf-item">
+        <div class="tf-statement"><strong>(6)</strong> 体重計（ばねの仕組みを利用したもの）を月面に持っていって乗ると、目盛りは地球上で測ったときの <u>6倍 を指す</u>。</div>
+        <div class="tf-ans-row">
+          <span>判定：［<span class="ans-slot"><span class="ans">×</span></span>］</span>
+          <span>訂正（×のみ）：<span class="tf-fix-blank"><span class="ans">1/6 を指す</span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問3 -->
+    <div class="sec-title">3．思考力・記述トレーニング</div>
+    <div class="sec-lead" style="margin-bottom:3px;">
+      <strong>(1)</strong> 地球上で質量 <strong>1.2 kg</strong> の石を、重力が地球の <strong>1/6</strong> である月面に持っていった。地球上で質量 100 g の物体にはたらく重力を 1 N として、次の①・②に答えなさい。
+    </div>
+    <div class="q-row-flex" style="padding-left:12px;">
+      <span>① 月面でのこの石の「質量」は何 kg（何 g）か。</span>
+      <span>［<span class="ans-slot-md"><span class="ans">1.2</span></span>kg（<span class="ans-slot-md"><span class="ans">1200</span></span>g ）］</span>
+    </div>
+    <div class="q-row-flex" style="padding-left:12px; margin-bottom:5px;">
+      <span>② 月面でのこの石の「重さ」は何 N か。</span>
+      <span>［<span class="ans-slot-lg"><span class="ans">2</span></span>N ］</span>
+    </div>
+
+    <div style="font-size:9.0pt;">
+      <strong>(2)</strong> 宇宙ステーションのような無重力空間では、<strong>上皿てんびん</strong>を使って物体の質量をはかることができない。その理由を「重力」という言葉を使って簡潔に書きなさい。
+      <div class="writing-line">
+        <span class="ans">物体にも分銅にも重力がはたらかず、てんびんの皿が傾かない（つり合いを比べられない）から。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※裏面は単元3-1〜3-4の総復習問題です。</span>
+    <span>- 1 / 2 -</span>
+  </div>
+</div>
+
+<!-- ==================== 裏面：第2部 これまでの総復習 ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：これまでの総復習（裏面）</div>
+      <div class="header-sub">単元3-1〜3-4 総復習</div>
+    </div>
+
+    <div class="part-banner">【第2部】単元3-1〜3-4 総復習チェック</div>
+
+    <!-- 大問4 -->
+    <div class="sec-title">4．力のはたらきと種類（3-1・3-2の復習）</div>
+    <div class="sec-lead" style="margin-bottom:3px;">
+      次の(1)〜(4)の現象について、①どの力のはたらき（下の【ア〜ウ】）か、②主にはたらいている力の種類（下の【カ〜コ】）をそれぞれ記号で選びなさい。
+    </div>
+
+    <div class="word-bank" style="margin-bottom:4px; padding:3px 8px;">
+      <strong>【はたらき】</strong> <span><strong>ア</strong>：物体を変形させる</span> <span><strong>イ</strong>：物体の動きを変える</span> <span><strong>ウ</strong>：物体を支える</span><br>
+      <strong>【力の種類】</strong> <span><strong>カ</strong>：弾性力</span> <span><strong>キ</strong>：摩擦力</span> <span><strong>ク</strong>：重力</span> <span><strong>ケ</strong>：電気力</span> <span><strong>コ</strong>：磁力</span>
+    </div>
+
+    <div class="rev4-grid">
+      <div class="rev4-item">
+        <span><strong>(1)</strong> 机の上をすべらせた消しゴムが、だんだん遅くなって止まった。</span>
+        <span class="rev4-ans">はたらき［<span class="ans-slot"><span class="ans">イ</span></span>］ 種類［<span class="ans-slot"><span class="ans">キ</span></span>］</span>
+      </div>
+      <div class="rev4-item">
+        <span><strong>(2)</strong> スポンジを指で押すとへこみ、指を離すと元の形にもどった。（※「元の形にもどる力」に注目）</span>
+        <span class="rev4-ans">はたらき［<span class="ans-slot"><span class="ans">ア</span></span>］ 種類［<span class="ans-slot"><span class="ans">カ</span></span>］</span>
+      </div>
+      <div class="rev4-item">
+        <span><strong>(3)</strong> 冷蔵庫のドアにマグネットがくっついて、下に落ちずに静止している。</span>
+        <span class="rev4-ans">はたらき［<span class="ans-slot"><span class="ans">ウ</span></span>］ 種類［<span class="ans-slot"><span class="ans">コ</span></span>］</span>
+      </div>
+      <div class="rev4-item">
+        <span><strong>(4)</strong> 細かい紙片に、ティッシュでこすったストローを近づけると、紙片が引き寄せられて動き出した。</span>
+        <span class="rev4-ans">はたらき［<span class="ans-slot"><span class="ans">イ</span></span>］ 種類［<span class="ans-slot"><span class="ans">ケ</span></span>］</span>
+      </div>
+    </div>
+
+    <div class="q-row-flex" style="margin-top:3px; margin-bottom:4px;">
+      <span><strong>(5)</strong> 上の【カ〜コ】の5つの力のうち、<strong>物体どうしが離れていてもはたらく力</strong>を3つすべて記号で選びなさい。</span>
+      <span style="font-weight:bold;">［<span class="ans-slot"><span class="ans">ク</span></span>・<span class="ans-slot"><span class="ans">ケ</span></span>・<span class="ans-slot"><span class="ans">コ</span></span>］</span>
+    </div>
+
+    <!-- 大問5 -->
+    <div class="sec-title">5．ばねののびとグラフの読み取り（3-3・3-4の復習）</div>
+    <div class="sec-lead" style="margin-bottom:3px;">
+      自然長が <strong>12 cm</strong> のばねPと、自然長が <strong>10 cm</strong> のばねQにおもりをつるして、加えた力の大きさと<strong>ばね全体の長さ</strong>の関係を調べたところ、次の表のようになった。地球上で 100 g の物体にはたらく重力を 1 N とする。
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding-left:8px;">力の大きさ［N］</th>
+          <th>0</th>
+          <th>0.5</th>
+          <th>1.0</th>
+          <th>1.5</th>
+          <th>2.0</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-head">ばねP全体の長さ［cm］</td>
+          <td>12.0</td>
+          <td>14.0</td>
+          <td>16.0</td>
+          <td>18.0</td>
+          <td>20.0</td>
+        </tr>
+        <tr>
+          <td class="row-head">ばねQ全体の長さ［cm］</td>
+          <td>10.0</td>
+          <td>13.0</td>
+          <td>16.0</td>
+          <td>19.0</td>
+          <td>22.0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="q-row-flex">
+      <span><strong>(1)</strong> ばねPとばねQの「加えた力の大きさ」と「ばねののび」を同じグラフにかいたとき、<strong>傾きが急になる（のびやすい）</strong>のはどちらか。</span>
+      <span style="font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">ばねQ</span></span>］</span>
+    </div>
+    <div class="q-row-flex">
+      <span><strong>(2)</strong> <strong>ばねP</strong>に質量 <strong>350 g</strong> のおもりをつるすと、ばねPの「のび」と「全体の長さ」はそれぞれ何 cm か。</span>
+      <span style="font-weight:bold;">のび［<span class="ans-slot-md"><span class="ans">14</span></span>cm ］ 全体の長さ［<span class="ans-slot-md"><span class="ans">26</span></span>cm ］</span>
+    </div>
+    <div class="q-row-flex" style="margin-bottom:4px;">
+      <span><strong>(3)</strong> <strong>ばねQ</strong>全体の長さが <strong>25.0 cm</strong> になったとき、つるしたおもりの質量は何 g か。</span>
+      <span style="font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">250</span></span>g ］</span>
+    </div>
+
+    <!-- 大問6：図を上部、問題文を下部に拡大配置 -->
+    <div class="sec-title">6．ばねの並列つなぎ・直列つなぎ（3-4の復習）</div>
+    <div class="sec-lead" style="margin-bottom:3px;">
+      上の大問5の<strong>ばねP（自然長 12 cm、1 N で 4 cm のびる）</strong>を2本使って、下図の(1)・(2)のつなぎ方をし、質量 <strong>300 g</strong> のおもりをつるした。それぞれの問いに答えなさい。
+    </div>
+
+    <div class="grid-2col">
+      <!-- (1) 並列つなぎ -->
+      <div class="spring-card">
+        <div class="spring-card-head">(1) ばねPを2本「並列」につないだとき</div>
+        <div class="spring-body-vertical">
+          <div class="spring-fig-top">
+            <svg width="150" height="96" viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+              <!-- 天井（斜線付き） -->
+              <line x1="25" y1="10" x2="125" y2="10" stroke="#222" stroke-width="2"/>
+              <g stroke="#555" stroke-width="0.9">
+                <line x1="32" y1="10" x2="37" y2="5"/><line x1="47" y1="10" x2="52" y2="5"/>
+                <line x1="62" y1="10" x2="67" y2="5"/><line x1="77" y1="10" x2="82" y2="5"/>
+                <line x1="92" y1="10" x2="97" y2="5"/><line x1="107" y1="10" x2="112" y2="5"/>
+              </g>
+              <!-- 左ばねP -->
+              <path d="M50,10 L50,16 L45,19 L55,23 L45,27 L55,31 L45,35 L55,39 L50,42 L50,48" fill="none" stroke="#222" stroke-width="1.4"/>
+              <text x="26" y="33" font-size="9.5" font-weight="bold">ばねP</text>
+              <!-- 右ばねP -->
+              <path d="M100,10 L100,16 L95,19 L105,23 L95,27 L105,31 L95,35 L105,39 L100,42 L100,48" fill="none" stroke="#222" stroke-width="1.4"/>
+              <text x="110" y="33" font-size="9.5" font-weight="bold">ばねP</text>
+              <!-- 横棒とおもり -->
+              <line x1="38" y1="48" x2="112" y2="48" stroke="#222" stroke-width="2.2"/>
+              <line x1="75" y1="48" x2="75" y2="58" stroke="#222" stroke-width="1.4"/>
+              <rect x="51" y="58" width="48" height="24" rx="2" fill="#e6ecf2" stroke="#222" stroke-width="1.4"/>
+              <text x="75" y="74" font-size="10" font-weight="bold" text-anchor="middle">300 g</text>
+            </svg>
+          </div>
+          <div class="spring-q">
+            ① 1本のばねにかかる力は何 N か。<br>
+            <div style="text-align:right; font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">1.5</span></span>N ］</div>
+            ② ばね全体の「のび」は何 cm か。<br>
+            <div style="text-align:right; font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">6</span></span>cm ］</div>
+            <div class="ans-block" style="font-size:7.8pt; margin-top:2px;">3N÷2＝1.5N → 1.5×4cm＝6cm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- (2) 直列つなぎ -->
+      <div class="spring-card">
+        <div class="spring-card-head">(2) ばねPを2本「直列」につないだとき</div>
+        <div class="spring-body-vertical">
+          <div class="spring-fig-top">
+            <svg width="150" height="96" viewBox="0 0 150 96" xmlns="http://www.w3.org/2000/svg">
+              <!-- 天井（斜線付き） -->
+              <line x1="35" y1="10" x2="115" y2="10" stroke="#222" stroke-width="2"/>
+              <g stroke="#555" stroke-width="0.9">
+                <line x1="42" y1="10" x2="47" y2="5"/><line x1="57" y1="10" x2="62" y2="5"/>
+                <line x1="72" y1="10" x2="77" y2="5"/><line x1="87" y1="10" x2="92" y2="5"/>
+                <line x1="102" y1="10" x2="107" y2="5"/>
+              </g>
+              <!-- 上ばねP -->
+              <path d="M75,10 L75,14 L70,16 L80,19 L70,22 L80,25 L70,28 L80,31 L75,33 L75,37" fill="none" stroke="#222" stroke-width="1.4"/>
+              <text x="89" y="27" font-size="9.5" font-weight="bold">ばねP</text>
+              <!-- 連結リング -->
+              <circle cx="75" cy="39" r="2" fill="#222"/>
+              <!-- 下ばねP -->
+              <path d="M75,41 L75,45 L70,47 L80,50 L70,53 L80,56 L70,59 L80,62 L75,64 L75,68" fill="none" stroke="#222" stroke-width="1.4"/>
+              <text x="89" y="58" font-size="9.5" font-weight="bold">ばねP</text>
+              <!-- おもり -->
+              <rect x="51" y="68" width="48" height="23" rx="2" fill="#e6ecf2" stroke="#222" stroke-width="1.4"/>
+              <text x="75" y="83.5" font-size="10" font-weight="bold" text-anchor="middle">300 g</text>
+            </svg>
+          </div>
+          <div class="spring-q">
+            ① 2本のばねの「のびの合計」は何 cm か。<br>
+            <div style="text-align:right; font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">24</span></span>cm ］</div>
+            ② つるしたときの「全体の長さ（自然長2本分＋のび）」は何 cm か。<br>
+            <div style="text-align:right; font-weight:bold;">［<span class="ans-slot-lg"><span class="ans">48</span></span>cm ］</div>
+            <div class="ans-block" style="font-size:7.8pt; margin-top:2px;">のび: 12cm×2＝24cm / 全長: 24＋24＝48cm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※単元3-1〜3-5の総まとめです。まちがえた問題はノートに解き直しておこう！</span>
+    <span>- 2 / 2 -</span>
+  </div>
+</div>
+
+</body>
+</html>
