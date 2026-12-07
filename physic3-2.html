@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：いろいろな力の判別（B5両面）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 10mm 11mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #eef2f5;
+    font-size: 10.5pt;
+    line-height: 1.48;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12.5px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（画面表示用） */
+  .page {
+    width: 182mm;
+    min-height: 257mm;
+    margin: 16px auto;
+    padding: 10mm 11mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 13.5pt;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+  }
+  .header-sub {
+    font-size: 9pt;
+    color: #444;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 5px 10px;
+    margin-bottom: 9px;
+    font-size: 10pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .instruction {
+    font-size: 9.8pt;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .word-bank {
+    border: 1.5px solid #222;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    font-size: 10pt;
+    text-align: center;
+  }
+  .word-bank strong {
+    margin-right: 10px;
+  }
+  .word-bank span {
+    display: inline-block;
+    margin: 0 7px;
+  }
+
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+    flex-grow: 1;
+  }
+  .q-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 4.5px;
+    gap: 8px;
+  }
+  .q-item:last-child {
+    border-bottom: none;
+  }
+  .q-num {
+    font-weight: bold;
+    min-width: 2.3em;
+    flex-shrink: 0;
+  }
+  .q-text {
+    flex-grow: 1;
+    font-size: 9.8pt;
+  }
+  .q-blank {
+    flex-shrink: 0;
+    font-family: monospace, sans-serif;
+    font-size: 10.5pt;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    min-width: 4.2em;
+    text-align: right;
+  }
+  .q-blank.wide {
+    min-width: 6.2em;
+  }
+  .ans {
+    display: none;
+    color: #d00;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+
+  .section-divider {
+    margin: 8px 0 4px 0;
+    padding: 3px 8px;
+    background: #f0f0f0;
+    border-left: 4px solid #333;
+    font-size: 9.5pt;
+    font-weight: bold;
+  }
+  .box-quote {
+    border: 1px solid #888;
+    background: #fcfcfc;
+    padding: 5px 9px;
+    margin: 4px 0 2px 2.3em;
+    font-size: 9.4pt;
+    border-radius: 3px;
+  }
+
+  .footer-note {
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid #aaa;
+    font-size: 8.5pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      min-height: auto;
+      height: 237mm; /* B5縦(257mm) - 上下余白(20mm) */
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（赤字解答）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・両面設定）</button>
+  <span class="hint">※ブラウザの印刷設定で用紙サイズを「B5」、両面印刷を「長辺とじ」に設定してください。</span>
+</div>
+
+<!-- ==================== 表面（1〜15） ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：いろいろな力の判別（表面）</div>
+      <div class="header-sub">単元3-2 いろいろな力</div>
+    </div>
+
+    <div class="name-box">
+      <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+      <span>得点：　　　 / 30</span>
+    </div>
+
+    <div class="instruction">
+      次の(1)〜(15)の現象で主にはたらいている力は何か。下の【語群】から最も適切なものを1つずつ選び、記号で答えなさい。
+    </div>
+
+    <div class="word-bank">
+      <strong>【語群】</strong>
+      <span><strong>ア</strong>：弾性力</span>
+      <span><strong>イ</strong>：摩擦力</span>
+      <span><strong>ウ</strong>：重力</span>
+      <span><strong>エ</strong>：電気力</span>
+      <span><strong>オ</strong>：磁力</span>
+    </div>
+
+    <div class="question-list">
+      <div class="q-item">
+        <span class="q-num">(1)</span>
+        <span class="q-text">手から離した消しゴムが、床に向かって真下に落ちた。</span>
+        <span class="q-blank">［　<span class="ans">ウ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(2)</span>
+        <span class="q-text">プラスチックの下じきをこすってから頭に近づけると、髪の毛が逆立って引き寄せられた。</span>
+        <span class="q-blank">［　<span class="ans">エ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(3)</span>
+        <span class="q-text">伸ばした輪ゴムから手を離すと、勢いよくもとの長さに縮んだ。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(4)</span>
+        <span class="q-text">棒磁石のN極とS極を近づけると、互いに引き合った。</span>
+        <span class="q-blank">［　<span class="ans">オ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(5)</span>
+        <span class="q-text">床の上をすべらせた箱が、しばらくするとスピードが落ちて止まった。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(6)</span>
+        <span class="q-text">木の枝から熟したリンゴが切り離され、地面に落下した。</span>
+        <span class="q-blank">［　<span class="ans">ウ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(7)</span>
+        <span class="q-text">ばねを引っ張って伸ばすと、手を引っぱり返す力がはたらいた。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(8)</span>
+        <span class="q-text">細かくちぎった紙片に、ティッシュペーパーでこすったストローを近づけると、紙片がくっついた。</span>
+        <span class="q-blank">［　<span class="ans">エ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(9)</span>
+        <span class="q-text">冷蔵庫のドアに、メモをはさんだマグネットがくっついている。</span>
+        <span class="q-blank">［　<span class="ans">オ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(10)</span>
+        <span class="q-text">自転車のブレーキをかけると、ゴムが車輪のふちをはさんで回転を止めた。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(11)</span>
+        <span class="q-text">指でへこませたスポンジから指を離すと、もとの形にもどった。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(12)</span>
+        <span class="q-text">高いところから飛び降りた人が、地面に向かって引き寄せられる。</span>
+        <span class="q-blank">［　<span class="ans">ウ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(13)</span>
+        <span class="q-text">方位磁針の針が回転して、いつも決まった方角（南北）を指す。</span>
+        <span class="q-blank">［　<span class="ans">オ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(14)</span>
+        <span class="q-text">冬にセーターをぬぐとき、パチパチと音がして衣類が肌にまとわりつく。</span>
+        <span class="q-blank">［　<span class="ans">エ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(15)</span>
+        <span class="q-text">ざらざらした斜面の上に置いた木片が、すべり落ちずに静止している。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※裏面にも問題があります。</span>
+    <span>- 1 / 2 -</span>
+  </div>
+</div>
+
+<!-- ==================== 裏面（16〜30） ==================== -->
+<div class="page">
+  <div>
+    <div class="header-bar">
+      <div class="header-title">1年理科 演習プリント：いろいろな力の判別（裏面）</div>
+      <div class="header-sub">単元3-2 いろいろな力</div>
+    </div>
+
+    <div class="instruction">
+      次の(16)〜(30)の現象ではたらいている力は何か。表面と同じ【語群】から選び、記号で答えなさい。（※(28)〜(30)は2つずつ選びなさい）
+    </div>
+
+    <div class="word-bank">
+      <strong>【語群】</strong>
+      <span><strong>ア</strong>：弾性力</span>
+      <span><strong>イ</strong>：摩擦力</span>
+      <span><strong>ウ</strong>：重力</span>
+      <span><strong>エ</strong>：電気力</span>
+      <span><strong>オ</strong>：磁力</span>
+    </div>
+
+    <div class="question-list">
+      <div class="q-item">
+        <span class="q-num">(16)</span>
+        <span class="q-text">弓道の弓を引いてから矢を放つと、しなった弓がもどる力で矢が勢いよく飛び出した。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(17)</span>
+        <span class="q-text">鉛筆でノートの紙に文字を書くとき、芯が削れて紙に黒鉛がつく。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(18)</span>
+        <span class="q-text">空中に投げ上げたボールが、だんだん遅くなり、やがて下向きに落ちてくる。</span>
+        <span class="q-blank">［　<span class="ans">ウ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(19)</span>
+        <span class="q-text">筆箱のふたやバッグの留め具が、カチッと音を立てて自然に閉じて固定される。</span>
+        <span class="q-blank">［　<span class="ans">オ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(20)</span>
+        <span class="q-text">乾燥した日に、よくこすったプラスチックの定規を細く出した水道水に近づけると、水の流れが曲がった。</span>
+        <span class="q-blank">［　<span class="ans">エ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(21)</span>
+        <span class="q-text">トランポリンの膜を足で踏み込むと、膜が上向きに押し返して体が空中に跳ね上がった。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(22)</span>
+        <span class="q-text">雪道や凍った道路で、靴の底がすべりやすくなるのは、この力が非常に小さくなるからである。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(23)</span>
+        <span class="q-text">同じ極（N極とN極）どうしを近づけた2つの磁石が、反発して離れようとする。</span>
+        <span class="q-blank">［　<span class="ans">オ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(24)</span>
+        <span class="q-text">ラップフィルムをロールから引き出して食器にかぶせると、食器のふちにぴったり張りつく。</span>
+        <span class="q-blank">［　<span class="ans">エ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(25)</span>
+        <span class="q-text">地球のまわりを回る人工衛星や月が、宇宙空間へ飛び去らずに回り続けている。</span>
+        <span class="q-blank">［　<span class="ans">ウ</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(26)</span>
+        <span class="q-text">ぜんまい仕掛けのおもちゃのねじを巻いて離すと、内部の金属板がもどろうとして動き出す。</span>
+        <span class="q-blank">［　<span class="ans">ア</span>　］</span>
+      </div>
+      <div class="q-item">
+        <span class="q-num">(27)</span>
+        <span class="q-text">クライミングで、チョーク（滑り止め）を手につけて岩の突起をしっかりつかむ。</span>
+        <span class="q-blank">［　<span class="ans">イ</span>　］</span>
+      </div>
+
+      <div class="section-divider">【応用】2つの力を答える問題（順不同）</div>
+
+      <div style="border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+        <div class="q-item" style="border-bottom:none; padding-bottom:0;">
+          <span class="q-num">(28)</span>
+          <span class="q-text">次の文の（ ① ）・（ ② ）にあてはまる力を、語群から1つずつ選びなさい。</span>
+          <span class="q-blank wide">①［ <span class="ans">エ</span> ］ ②［ <span class="ans">オ</span> ］</span>
+        </div>
+        <div class="box-quote">
+          重力・（ ① ）・（ ② ）の3つは、物体どうしが<strong>離れていてもはたらく力</strong>である。
+        </div>
+      </div>
+
+      <div class="q-item">
+        <span class="q-num">(29)</span>
+        <span class="q-text">ばねにつるしたおもりが空中で静止しているとき、おもりにはたらいている2つの力をすべて選びなさい。</span>
+        <span class="q-blank wide">［ <span class="ans">ア</span> ・ <span class="ans">ウ</span> ］</span>
+      </div>
+
+      <div class="q-item">
+        <span class="q-num">(30)</span>
+        <span class="q-text">下じきでこすったストローの真下に小さな紙片を近づけると、紙片が浮き上がって空中で静止した。このとき、紙片にはたらいている2つの力をすべて選びなさい。</span>
+        <span class="q-blank wide">［ <span class="ans">ウ</span> ・ <span class="ans">エ</span> ］</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※見直しをして、記号の書き忘れがないか確認しよう。</span>
+    <span>- 2 / 2 -</span>
+  </div>
+</div>
+
+</body>
+</html>
