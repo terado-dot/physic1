@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中1理科 演習プリント：3-4 グラフの読み取り・ばねの並列つなぎと直列つなぎ（B5両面）</title>
+<style>
+  @page {
+    size: B5 portrait;
+    margin: 7mm 9mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: #e6ebf0;
+    font-size: 9.2pt;
+    line-height: 1.44;
+  }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1e3a5f;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .controls button {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #fff;
+    color: #1e3a5f;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .controls button:hover {
+    background: #dbe8f8;
+  }
+  .controls .hint {
+    font-size: 12px;
+    color: #e0eaf5;
+  }
+
+  /* B5用紙シミュレーション（182mm x 257mm） */
+  .page {
+    width: 182mm;
+    height: 257mm;
+    margin: 14px auto;
+    padding: 7mm 9mm;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .header-bar {
+    border-bottom: 2px solid #222;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-title {
+    font-size: 11.4pt;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 8.5pt;
+    color: #333;
+    font-weight: bold;
+  }
+  .name-box {
+    border: 1px solid #333;
+    padding: 4px 8px;
+    margin-bottom: 5px;
+    font-size: 9.0pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sec-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sec-title {
+    font-size: 9.8pt;
+    font-weight: bold;
+    background: #eef3f8;
+    border-left: 4px solid #1e3a5f;
+    padding: 3px 8px;
+    margin: 2px 0 5px 0;
+  }
+
+  .content-box {
+    border: 1px solid #888;
+    border-radius: 4px;
+    padding: 7px 10px;
+    background: #fcfdfe;
+  }
+
+  .flex-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .graph-col {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .q-col {
+    flex: 1;
+  }
+
+  .q-lead {
+    font-size: 8.8pt;
+    line-height: 1.42;
+    margin-bottom: 6px;
+  }
+
+  .q-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .q-list li {
+    margin-bottom: 7px;
+    font-size: 9.1pt;
+    line-height: 1.48;
+  }
+  .q-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 広めの解答欄（生徒が手書きしやすい余白を確保） */
+  .ans-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.8em;
+    height: 1.85em;
+    border: 1.2px solid #444;
+    border-radius: 3px;
+    background: #fff;
+    padding: 0 6px;
+    margin: 2px 3px;
+    vertical-align: middle;
+  }
+  .ans-box-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.8em;
+    height: 1.8em;
+    border: 1.2px solid #444;
+    border-radius: 3px;
+    background: #fff;
+    padding: 0 5px;
+    margin: 2px 2px;
+    vertical-align: middle;
+  }
+  .ans-line-wrap {
+    margin-top: 3px;
+    padding-left: 1.4em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  /* ポイントまとめ枠 */
+  .point-box {
+    border: 1.2px solid #1e3a5f;
+    background: #f4f8fc;
+    border-radius: 4px;
+    padding: 5px 9px;
+    margin-bottom: 5px;
+    font-size: 8.6pt;
+    line-height: 1.42;
+  }
+  .point-title {
+    font-weight: bold;
+    color: #1e3a5f;
+    margin-bottom: 2px;
+  }
+
+  /* 大問3：4枚グリッド */
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 9px;
+  }
+  .spring-card {
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 5px 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-head {
+    font-weight: bold;
+    font-size: 9.1pt;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .card-tag {
+    font-size: 7.5pt;
+    background: #e8eef5;
+    color: #1e3a5f;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .card-inner {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .card-svg {
+    flex: 0 0 auto;
+    border: 1px solid #e0e6ed;
+    border-radius: 3px;
+    background: #fafcff;
+    padding: 2px;
+  }
+  .card-qs {
+    flex: 1;
+    font-size: 8.6pt;
+    line-height: 1.45;
+  }
+  .card-qs div {
+    margin-bottom: 4px;
+  }
+  .card-qs div:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 大問4：2列カード（上部に大きな図・下部に問題文と広い解答欄） */
+  .grid-1x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 9px;
+  }
+  .adv-card {
+    border: 1px solid #777;
+    border-radius: 4px;
+    padding: 6px 9px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .adv-svg-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #dce3ec;
+    border-radius: 3px;
+    background: #fafcff;
+    padding: 4px;
+    margin: 3px 0 5px 0;
+  }
+  .adv-q-text {
+    font-size: 8.7pt;
+    line-height: 1.44;
+  }
+  .adv-ans-row {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 9.1pt;
+    font-weight: bold;
+  }
+
+  /* 解答表示制御 */
+  .ans {
+    display: none;
+    color: #c9006b;
+    font-weight: bold;
+  }
+  body.show-answers .ans {
+    display: inline;
+  }
+  .exp-box {
+    display: none;
+    margin-top: 4px;
+    padding: 3px 6px;
+    background: #fff6fa;
+    border: 1px dashed #c9006b;
+    border-radius: 3px;
+    font-size: 7.7pt;
+    line-height: 1.35;
+    color: #333;
+  }
+  body.show-answers .exp-box {
+    display: block;
+  }
+
+  .footer-note {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #aaa;
+    font-size: 7.9pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .controls {
+      display: none !important;
+    }
+    .page {
+      width: auto;
+      height: 243mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button onclick="document.body.classList.toggle('show-answers')">生徒用（問題） / 先生用（赤字解答・解説）を切り替え</button>
+  <button onclick="window.print()">印刷する（B5・両面2ページ）</button>
+  <span class="hint">※印刷設定で用紙サイズを「B5」、両面印刷を「長辺とじ」、倍率を「100%（実際のサイズ）」に設定してください。</span>
+</div>
+
+<!-- ==================== 表面（B5 1/2）：グラフから読み取る問題 ==================== -->
+<div class="page">
+  <div class="page-body">
+    <div>
+      <div class="header-bar">
+        <div class="header-title">1年理科 演習プリント：3-4 グラフの読み取りとばねのつなぎ方（表面）</div>
+        <div class="header-sub">グラフから読み取る問題</div>
+      </div>
+
+      <div class="name-box">
+        <span>1年（　　）組（　　）番　氏名（　　　　　　　　　　　　）</span>
+        <span>得点：　　　 / 100</span>
+      </div>
+    </div>
+
+    <!-- 大問1：ばね全体の長さとばねののびのグラフ -->
+    <div class="sec-block">
+      <div class="sec-title">1．ばね全体の長さと「のび」のグラフの読み取り</div>
+      <div class="content-box">
+        <div class="q-lead">
+          図1は、ばねAにおもりをつるしたときの<strong>「ばね全体の長さ」</strong>と<strong>「ばねののび」</strong>を、加えた力の大きさに対してグラフに表したものである。100 g の物体にはたらく重力の大きさを 1 N として、次の問いに答えなさい。
+        </div>
+        <div class="flex-row">
+          <div class="graph-col">
+            <!-- SVG Graph 1: 0..0.5N, 0..30cm -->
+            <svg width="215" height="225" viewBox="0 0 215 225" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grid background (x: 38..188 -> 5 cols of 30px; y: 18..198 -> 6 rows of 30px, each 5cm) -->
+              <rect x="38" y="18" width="150" height="180" fill="#fff" stroke="#222" stroke-width="1.2"/>
+              <!-- Sub-grid (1cm = 6px) -->
+              <g stroke="#e3e8ee" stroke-width="0.6">
+                <line x1="38" y1="24" x2="188" y2="24"/><line x1="38" y1="30" x2="188" y2="30"/><line x1="38" y1="36" x2="188" y2="36"/><line x1="38" y1="42" x2="188" y2="42"/>
+                <line x1="38" y1="54" x2="188" y2="54"/><line x1="38" y1="60" x2="188" y2="60"/><line x1="38" y1="66" x2="188" y2="66"/><line x1="38" y1="72" x2="188" y2="72"/>
+                <line x1="38" y1="84" x2="188" y2="84"/><line x1="38" y1="90" x2="188" y2="90"/><line x1="38" y1="96" x2="188" y2="96"/><line x1="38" y1="102" x2="188" y2="102"/>
+                <line x1="38" y1="114" x2="188" y2="114"/><line x1="38" y1="120" x2="188" y2="120"/><line x1="38" y1="126" x2="188" y2="126"/><line x1="38" y1="132" x2="188" y2="132"/>
+                <line x1="38" y1="144" x2="188" y2="144"/><line x1="38" y1="150" x2="188" y2="150"/><line x1="38" y1="156" x2="188" y2="156"/><line x1="38" y1="162" x2="188" y2="162"/>
+                <line x1="38" y1="174" x2="188" y2="174"/><line x1="38" y1="180" x2="188" y2="180"/><line x1="38" y1="186" x2="188" y2="186"/><line x1="38" y1="192" x2="188" y2="192"/>
+              </g>
+              <!-- Main grid (5cm = 30px, 0.1N = 30px) -->
+              <g stroke="#9aa5b4" stroke-width="0.9">
+                <line x1="68" y1="18" x2="68" y2="198"/>
+                <line x1="98" y1="18" x2="98" y2="198"/>
+                <line x1="128" y1="18" x2="128" y2="198"/>
+                <line x1="158" y1="18" x2="158" y2="198"/>
+                <line x1="38" y1="48" x2="188" y2="48"/>
+                <line x1="38" y1="78" x2="188" y2="78"/>
+                <line x1="38" y1="108" x2="188" y2="108"/>
+                <line x1="38" y1="138" x2="188" y2="138"/>
+                <line x1="38" y1="168" x2="188" y2="168"/>
+              </g>
+              <!-- Y labels -->
+              <g font-size="8.5" text-anchor="end" fill="#222">
+                <text x="34" y="21">30</text>
+                <text x="34" y="51">25</text>
+                <text x="34" y="81">20</text>
+                <text x="34" y="111">15</text>
+                <text x="34" y="141">10</text>
+                <text x="34" y="171">5</text>
+                <text x="34" y="201">0</text>
+              </g>
+              <text x="34" y="11" font-size="8.5" text-anchor="end" fill="#111" font-weight="bold">長さ[cm]</text>
+              <!-- X labels -->
+              <g font-size="8.5" text-anchor="middle" fill="#222">
+                <text x="38" y="209">0</text>
+                <text x="68" y="209">0.1</text>
+                <text x="98" y="209">0.2</text>
+                <text x="128" y="209">0.3</text>
+                <text x="158" y="209">0.4</text>
+                <text x="188" y="209">0.5</text>
+              </g>
+              <text x="195" y="221" font-size="8.5" text-anchor="end" fill="#111" font-weight="bold">力の大きさ [N]</text>
+              <!-- Line 1: ばね全体の長さ (0,15)->(38,108) to (0.5,30)->(188,18) -->
+              <line x1="38" y1="108" x2="188" y2="18" stroke="#1e3a5f" stroke-width="2.1"/>
+              <rect x="64" y="27" width="84" height="14" fill="#fff" fill-opacity="0.88"/>
+              <text x="66" y="37" font-size="8.3" font-weight="bold" fill="#1e3a5f">ばね全体の長さ</text>
+              <!-- Line 2: ばねののび (0,0)->(38,198) to (0.5,15)->(188,108) -->
+              <line x1="38" y1="198" x2="188" y2="108" stroke="#c9006b" stroke-width="2.1" stroke-dasharray="5,2.5"/>
+              <rect x="92" y="164" width="66" height="14" fill="#fff" fill-opacity="0.88"/>
+              <text x="94" y="174" font-size="8.3" font-weight="bold" fill="#c9006b">ばねののび</text>
+            </svg>
+            <div style="font-size:8pt; font-weight:bold; margin-top:-2px;">図1</div>
+          </div>
+
+          <div class="q-col">
+            <ul class="q-list">
+              <li>
+                <strong>(1)</strong> おもりをつるしていないときのばねAの長さ（自然長）は何 cm か。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">15</span></span> cm</span>
+                </div>
+              </li>
+              <li>
+                <strong>(2)</strong> ばねAを <strong>0.3 N</strong> の力で引いたときの「のび」と「全体の長さ」はそれぞれ何 cm か。
+                <div class="ans-line-wrap">
+                  <span>のび：<span class="ans-box-sm"><span class="ans">9</span></span> cm</span>
+                  <span>全体の長さ：<span class="ans-box-sm"><span class="ans">24</span></span> cm</span>
+                </div>
+              </li>
+              <li>
+                <strong>(3)</strong> ばねAに質量 <strong>45 g</strong> のおもりをつるしたとき、ばねの「のび」は何 cm になるか。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">13.5</span></span> cm</span>
+                </div>
+              </li>
+              <li>
+                <strong>(4)</strong> ばねA全体の長さが <strong>36 cm</strong> になったとき、つるしたおもりの質量は何 g か。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">70</span></span> g</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問2：2種類のばね（ばねX・ばねY）のグラフ比較 -->
+    <div class="sec-block">
+      <div class="sec-title">2．2種類のばね（ばねX・ばねY）の比較</div>
+      <div class="content-box">
+        <div class="q-lead">
+          図2は、自然長がともに <strong>10 cm</strong> であるばねXとばねYについて、加えた力の大きさと<strong>「ばねののび」</strong>の関係を調べたグラフである。
+        </div>
+        <div class="flex-row">
+          <div class="graph-col">
+            <!-- SVG Graph 2: 0..2.0N, 0..12cm -->
+            <svg width="215" height="205" viewBox="0 0 215 205" xmlns="http://www.w3.org/2000/svg">
+              <!-- x: 38..198 (160px -> 0.5N=40px, 0.25N=20px); y: 18..174 (156px -> 2cm=26px, 1cm=13px) -->
+              <rect x="38" y="18" width="160" height="156" fill="#fff" stroke="#222" stroke-width="1.2"/>
+              <g stroke="#e3e8ee" stroke-width="0.6">
+                <line x1="58" y1="18" x2="58" y2="174"/><line x1="98" y1="18" x2="98" y2="174"/>
+                <line x1="138" y1="18" x2="138" y2="174"/><line x1="178" y1="18" x2="178" y2="174"/>
+                <line x1="38" y1="31" x2="198" y2="31"/><line x1="38" y1="57" x2="198" y2="57"/>
+                <line x1="38" y1="83" x2="198" y2="83"/><line x1="38" y1="109" x2="198" y2="109"/>
+                <line x1="38" y1="135" x2="198" y2="135"/><line x1="38" y1="161" x2="198" y2="161"/>
+              </g>
+              <g stroke="#9aa5b4" stroke-width="0.9">
+                <line x1="78" y1="18" x2="78" y2="174"/>
+                <line x1="118" y1="18" x2="118" y2="174"/>
+                <line x1="158" y1="18" x2="158" y2="174"/>
+                <line x1="38" y1="44" x2="198" y2="44"/>
+                <line x1="38" y1="70" x2="198" y2="70"/>
+                <line x1="38" y1="96" x2="198" y2="96"/>
+                <line x1="38" y1="122" x2="198" y2="122"/>
+                <line x1="38" y1="148" x2="198" y2="148"/>
+              </g>
+              <g font-size="8.5" text-anchor="end" fill="#222">
+                <text x="34" y="21">12</text>
+                <text x="34" y="47">10</text>
+                <text x="34" y="73">8</text>
+                <text x="34" y="99">6</text>
+                <text x="34" y="125">4</text>
+                <text x="34" y="151">2</text>
+                <text x="34" y="177">0</text>
+              </g>
+              <text x="34" y="11" font-size="8.5" text-anchor="end" fill="#111" font-weight="bold">のび[cm]</text>
+              <g font-size="8.5" text-anchor="middle" fill="#222">
+                <text x="38" y="185">0</text>
+                <text x="78" y="185">0.5</text>
+                <text x="118" y="185">1.0</text>
+                <text x="158" y="185">1.5</text>
+                <text x="198" y="185">2.0</text>
+              </g>
+              <text x="198" y="198" font-size="8.5" text-anchor="end" fill="#111" font-weight="bold">力の大きさ [N]</text>
+              <!-- ばねX: 0.5N -> 3cm, 2.0N -> 12cm (198, 18) -->
+              <line x1="38" y1="174" x2="198" y2="18" stroke="#1e3a5f" stroke-width="2.1"/>
+              <text x="152" y="42" font-size="8.8" font-weight="bold" fill="#1e3a5f">ばねX</text>
+              <!-- ばねY: 0.5N -> 1.5cm, 2.0N -> 6cm (198, 96) -->
+              <line x1="38" y1="174" x2="198" y2="96" stroke="#c9006b" stroke-width="2.1"/>
+              <text x="164" y="124" font-size="8.8" font-weight="bold" fill="#c9006b">ばねY</text>
+            </svg>
+            <div style="font-size:8pt; font-weight:bold; margin-top:-2px;">図2</div>
+          </div>
+
+          <div class="q-col">
+            <ul class="q-list">
+              <li>
+                <strong>(1)</strong> 同じ力の大きさで引いたとき、より<strong>のびやすい（柔らかい）</strong>のはばねXとばねYのどちらか。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">ばねX</span></span></span>
+                </div>
+              </li>
+              <li>
+                <strong>(2)</strong> <strong>ばねY</strong> の全体の長さを <strong>19 cm</strong> にするには、何 N の力で引けばよいか。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">3.0</span></span> N</span>
+                </div>
+              </li>
+              <li>
+                <strong>(3)</strong> ばねXとばねYに同じおもりをつるしたところ、2本のばねの<strong>のびの差が 7.5 cm</strong> になった。つるしたおもりの質量は何 g か。
+                <div class="ans-line-wrap">
+                  <span>答え：<span class="ans-box"><span class="ans">250</span></span> g</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※「全体の長さ」＝「自然長（0 Nのときの長さ）＋ ばねののび」に注意しよう！裏面へつづく</span>
+    <span>- 表面（1 / 2） -</span>
+  </div>
+</div>
+
+<!-- ==================== 裏面（B5 2/2）：ばねの並列つなぎ・直列つなぎ ==================== -->
+<div class="page">
+  <div class="page-body">
+    <div>
+      <div class="header-bar">
+        <div class="header-title">1年理科 演習プリント：3-4 グラフの読み取りとばねのつなぎ方（裏面）</div>
+        <div class="header-sub">ばねの並列つなぎ・直列つなぎ</div>
+      </div>
+
+      <!-- ポイントまとめ枠 -->
+      <div class="point-box">
+        <div class="point-title">【重要ポイント】同じばねを複数つないだときの考え方</div>
+        <div>
+          ・<strong>並列つなぎ（横に並べる）</strong>：2本ならおもりの重さを <strong>1/2 ずつ分担</strong>して支える → 1本にかかる力は <strong>1/2 倍</strong>、全体ののびも <strong>1/2 倍</strong>。<br>
+          ・<strong>直列つなぎ（縦につなぐ）</strong>：上のばねにも下のばねにも <strong>同じ重さ（1倍）がそのままかかる</strong> → 全体ののびは <strong>2倍</strong>（3本なら3倍）。
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問3：基本の並列つなぎ・直列つなぎ -->
+    <div class="sec-block">
+      <div class="sec-title">3．ばねの並列つなぎと直列つなぎ（基本）</div>
+      <div class="q-lead" style="margin-bottom:4px;">
+        自然長が <strong>10 cm</strong> で、<strong>1 N の力を加えると 2 cm のびる</strong>同じばねを複数本使って、下図の(1)〜(4)のようにおもりをつるした。それぞれの問いに答えなさい。（※ばねの重さは考えない）
+      </div>
+
+      <div class="grid-2x2">
+        <!-- (1) 2本並列・300g -->
+        <div class="spring-card">
+          <div class="card-head">
+            <span>(1) 2本並列（おもり 300 g）</span>
+            <span class="card-tag">並列</span>
+          </div>
+          <div class="card-inner">
+            <svg class="card-svg" width="76" height="92" viewBox="0 0 76 92" xmlns="http://www.w3.org/2000/svg">
+              <line x1="10" y1="8" x2="66" y2="8" stroke="#111" stroke-width="2"/>
+              <line x1="16" y1="8" x2="22" y2="3" stroke="#111" stroke-width="1"/><line x1="32" y1="8" x2="38" y2="3" stroke="#111" stroke-width="1"/><line x1="48" y1="8" x2="54" y2="3" stroke="#111" stroke-width="1"/>
+              <!-- left spring -->
+              <polyline points="24,8 24,14 19,17 29,22 19,27 29,32 19,37 24,40 24,46" fill="none" stroke="#111" stroke-width="1.3"/>
+              <!-- right spring -->
+              <polyline points="52,8 52,14 47,17 57,22 47,27 57,32 47,37 52,40 52,46" fill="none" stroke="#111" stroke-width="1.3"/>
+              <line x1="18" y1="46" x2="58" y2="46" stroke="#111" stroke-width="2"/>
+              <line x1="38" y1="46" x2="38" y2="56" stroke="#111" stroke-width="1.3"/>
+              <rect x="20" y="56" width="36" height="22" fill="#eef3f8" stroke="#111" stroke-width="1.3"/>
+              <text x="38" y="70" font-size="8.5" text-anchor="middle" font-weight="bold">300 g</text>
+            </svg>
+            <div class="card-qs">
+              <div>① 1本にかかる力<br>　<span class="ans-box-sm"><span class="ans">1.5</span></span> N</div>
+              <div>② ばね全体ののび<br>　<span class="ans-box-sm"><span class="ans">3</span></span> cm</div>
+              <div>③ ばね全体の長さ<br>　<span class="ans-box-sm"><span class="ans">13</span></span> cm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (2) 2本直列・300g -->
+        <div class="spring-card">
+          <div class="card-head">
+            <span>(2) 2本直列（おもり 300 g）</span>
+            <span class="card-tag">直列</span>
+          </div>
+          <div class="card-inner">
+            <svg class="card-svg" width="76" height="92" viewBox="0 0 76 92" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="8" x2="60" y2="8" stroke="#111" stroke-width="2"/>
+              <line x1="22" y1="8" x2="28" y2="3" stroke="#111" stroke-width="1"/><line x1="38" y1="8" x2="44" y2="3" stroke="#111" stroke-width="1"/><line x1="50" y1="8" x2="56" y2="3" stroke="#111" stroke-width="1"/>
+              <!-- top spring -->
+              <polyline points="38,8 38,12 33,14 43,18 33,22 43,26 38,28 38,33" fill="none" stroke="#111" stroke-width="1.3"/>
+              <!-- bottom spring -->
+              <polyline points="38,33 38,37 33,39 43,43 33,47 43,51 38,53 38,58" fill="none" stroke="#111" stroke-width="1.3"/>
+              <rect x="20" y="58" width="36" height="22" fill="#eef3f8" stroke="#111" stroke-width="1.3"/>
+              <text x="38" y="72" font-size="8.5" text-anchor="middle" font-weight="bold">300 g</text>
+            </svg>
+            <div class="card-qs">
+              <div>① 1本にかかる力<br>　<span class="ans-box-sm"><span class="ans">3</span></span> N</div>
+              <div>② ばね全体ののび<br>　<span class="ans-box-sm"><span class="ans">12</span></span> cm</div>
+              <div>③ ばね全体の長さ<br>　<span class="ans-box-sm"><span class="ans">32</span></span> cm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 3本並列・600g -->
+        <div class="spring-card">
+          <div class="card-head">
+            <span>(3) 3本並列（おもり 600 g）</span>
+            <span class="card-tag">3本並列</span>
+          </div>
+          <div class="card-inner">
+            <svg class="card-svg" width="76" height="92" viewBox="0 0 76 92" xmlns="http://www.w3.org/2000/svg">
+              <line x1="8" y1="8" x2="68" y2="8" stroke="#111" stroke-width="2"/>
+              <line x1="14" y1="8" x2="20" y2="3" stroke="#111" stroke-width="1"/><line x1="34" y1="8" x2="40" y2="3" stroke="#111" stroke-width="1"/><line x1="54" y1="8" x2="60" y2="3" stroke="#111" stroke-width="1"/>
+              <polyline points="18,8 18,14 14,17 22,22 14,27 22,32 14,37 18,40 18,46" fill="none" stroke="#111" stroke-width="1.2"/>
+              <polyline points="38,8 38,14 34,17 42,22 34,27 42,32 34,37 38,40 38,46" fill="none" stroke="#111" stroke-width="1.2"/>
+              <polyline points="58,8 58,14 54,17 62,22 54,27 62,32 54,37 58,40 58,46" fill="none" stroke="#111" stroke-width="1.2"/>
+              <line x1="12" y1="46" x2="64" y2="46" stroke="#111" stroke-width="2"/>
+              <line x1="38" y1="46" x2="38" y2="56" stroke="#111" stroke-width="1.3"/>
+              <rect x="20" y="56" width="36" height="22" fill="#eef3f8" stroke="#111" stroke-width="1.3"/>
+              <text x="38" y="70" font-size="8.5" text-anchor="middle" font-weight="bold">600 g</text>
+            </svg>
+            <div class="card-qs">
+              <div>① 1本にかかる力<br>　<span class="ans-box-sm"><span class="ans">2</span></span> N</div>
+              <div>② ばね全体ののび<br>　<span class="ans-box-sm"><span class="ans">4</span></span> cm</div>
+              <div>③ ばね全体の長さ<br>　<span class="ans-box-sm"><span class="ans">14</span></span> cm</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (4) 3本直列・250g -->
+        <div class="spring-card">
+          <div class="card-head">
+            <span>(4) 3本直列（おもり 250 g）</span>
+            <span class="card-tag">3本直列</span>
+          </div>
+          <div class="card-inner">
+            <svg class="card-svg" width="76" height="92" viewBox="0 0 76 92" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="8" x2="60" y2="8" stroke="#111" stroke-width="2"/>
+              <line x1="22" y1="8" x2="28" y2="3" stroke="#111" stroke-width="1"/><line x1="38" y1="8" x2="44" y2="3" stroke="#111" stroke-width="1"/><line x1="50" y1="8" x2="56" y2="3" stroke="#111" stroke-width="1"/>
+              <polyline points="38,8 38,11 33,13 43,16 33,19 43,22 38,24 38,27" fill="none" stroke="#111" stroke-width="1.2"/>
+              <polyline points="38,27 38,30 33,32 43,35 33,38 43,41 38,43 38,46" fill="none" stroke="#111" stroke-width="1.2"/>
+              <polyline points="38,46 38,49 33,51 43,54 33,57 43,60 38,62 38,65" fill="none" stroke="#111" stroke-width="1.2"/>
+              <rect x="20" y="65" width="36" height="20" fill="#eef3f8" stroke="#111" stroke-width="1.3"/>
+              <text x="38" y="78" font-size="8.5" text-anchor="middle" font-weight="bold">250 g</text>
+            </svg>
+            <div class="card-qs">
+              <div>① 1本にかかる力<br>　<span class="ans-box-sm"><span class="ans">2.5</span></span> N</div>
+              <div>② ばね全体ののび<br>　<span class="ans-box-sm"><span class="ans">15</span></span> cm</div>
+              <div>③ ばね全体の長さ<br>　<span class="ans-box-sm"><span class="ans">45</span></span> cm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大問4：応用チャレンジ（上部に大きな図・下部に問題文と広い解答欄） -->
+    <div class="sec-block">
+      <div class="sec-title">4．応用チャレンジ問題（図をよく見て考えよう）</div>
+      <div class="grid-1x2">
+        <!-- (1) 並列＋直列の複合 -->
+        <div class="adv-card">
+          <div class="card-head">
+            <span>(1) 並列＋直列の複合つなぎ</span>
+            <span class="card-tag">応用①</span>
+          </div>
+          <div class="adv-svg-wrap">
+            <svg width="170" height="106" viewBox="0 0 170 106" xmlns="http://www.w3.org/2000/svg">
+              <line x1="35" y1="10" x2="135" y2="10" stroke="#111" stroke-width="2.2"/>
+              <line x1="45" y1="10" x2="53" y2="3" stroke="#111" stroke-width="1.2"/>
+              <line x1="70" y1="10" x2="78" y2="3" stroke="#111" stroke-width="1.2"/>
+              <line x1="95" y1="10" x2="103" y2="3" stroke="#111" stroke-width="1.2"/>
+              <line x1="120" y1="10" x2="128" y2="3" stroke="#111" stroke-width="1.2"/>
+              <!-- upper parallel springs -->
+              <polyline points="62,10 62,15 56,18 68,23 56,28 68,33 56,38 62,41 62,46" fill="none" stroke="#111" stroke-width="1.5"/>
+              <polyline points="108,10 108,15 102,18 114,23 102,28 114,33 102,38 108,41 108,46" fill="none" stroke="#111" stroke-width="1.5"/>
+              <!-- horizontal bar -->
+              <line x1="50" y1="46" x2="120" y2="46" stroke="#111" stroke-width="2.2"/>
+              <!-- lower single spring -->
+              <polyline points="85,46 85,51 79,54 91,59 79,64 91,69 79,74 85,77 85,82" fill="none" stroke="#111" stroke-width="1.5"/>
+              <!-- weight -->
+              <rect x="57" y="82" width="56" height="20" fill="#eef3f8" stroke="#111" stroke-width="1.4"/>
+              <text x="85" y="95" font-size="9.5" text-anchor="middle" font-weight="bold">400 g</text>
+            </svg>
+          </div>
+          <div class="adv-q-text">
+            大問3と同じばね3本を上図のようにつなぎ、<strong>400 g</strong> のおもりをつるした。ばね全体の<strong>「のび」</strong>は何 cm になるか。
+          </div>
+          <div>
+            <div class="adv-ans-row">
+              <span>答え：<span class="ans-box"><span class="ans">12</span></span> cm</span>
+            </div>
+            <div class="exp-box">
+              <strong>【解説】</strong>上段の2本（並列）には 2 N ずつかかり 4 cm のびる。下段の1本には 4 N かかり 8 cm のびる。合計 4＋8＝<strong>12 cm</strong>。
+            </div>
+          </div>
+        </div>
+
+        <!-- (2) 異なるばねX・Yの直列つなぎ -->
+        <div class="adv-card">
+          <div class="card-head">
+            <span>(2) 異なるばねXとYの直列つなぎ</span>
+            <span class="card-tag">応用②</span>
+          </div>
+          <div class="adv-svg-wrap">
+            <svg width="170" height="106" viewBox="0 0 170 106" xmlns="http://www.w3.org/2000/svg">
+              <line x1="45" y1="10" x2="125" y2="10" stroke="#111" stroke-width="2.2"/>
+              <line x1="55" y1="10" x2="63" y2="3" stroke="#111" stroke-width="1.2"/>
+              <line x1="80" y1="10" x2="88" y2="3" stroke="#111" stroke-width="1.2"/>
+              <line x1="105" y1="10" x2="113" y2="3" stroke="#111" stroke-width="1.2"/>
+              <!-- spring X -->
+              <polyline points="85,10 85,15 79,18 91,23 79,28 91,33 85,36 85,43" fill="none" stroke="#1e3a5f" stroke-width="1.6"/>
+              <text x="102" y="29" font-size="9.5" font-weight="bold" fill="#1e3a5f">ばねX</text>
+              <!-- joint dot -->
+              <circle cx="85" cy="43" r="2.2" fill="#111"/>
+              <!-- spring Y -->
+              <polyline points="85,43 85,48 79,51 91,56 79,61 91,66 85,69 85,78" fill="none" stroke="#c9006b" stroke-width="1.6"/>
+              <text x="102" y="63" font-size="9.5" font-weight="bold" fill="#c9006b">ばねY</text>
+              <!-- weight -->
+              <rect x="57" y="78" width="56" height="22" fill="#eef3f8" stroke="#111" stroke-width="1.4"/>
+              <text x="85" y="92" font-size="9.5" text-anchor="middle" font-weight="bold">200 g</text>
+            </svg>
+          </div>
+          <div class="adv-q-text">
+            表面の<strong>ばねX</strong>と<strong>ばねY</strong>（ともに自然長 10 cm）を縦に直列につなぎ、<strong>200 g</strong> のおもりをつるした。ばね全体の<strong>「長さ」</strong>は何 cm か。
+          </div>
+          <div>
+            <div class="adv-ans-row">
+              <span>答え：<span class="ans-box"><span class="ans">38</span></span> cm</span>
+            </div>
+            <div class="exp-box">
+              <strong>【解説】</strong>両方に 2 N かかるため、Xは 12 cm、Yは 6 cm のびる。自然長2本分(20 cm)＋のび(12＋6 cm)＝<strong>38 cm</strong>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>※直列つなぎの「全体の長さ」は、自然長も本数分（2本なら20 cm、3本なら30 cm）足すのを忘れないようにしよう！</span>
+    <span>- 裏面（2 / 2） -</span>
+  </div>
+</div>
+
+</body>
+</html>
