@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文を図にしよう(光)</title>
+<style>
+:root{--ink:#1f2d3d;--bg:#f6f8fa;--line:#cfd8e0;--face:#e07a1f;--nor:#2563c9;--ok:#1f8a4c;--ng:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:19px;margin:2px 0 4px}
+.sub{font-size:13px;color:#5a6b7b;margin-bottom:8px}
+.q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--nor);border-radius:6px;padding:12px 14px;font-size:19px;line-height:1.8}
+.q b{background:#ffe9a8;padding:0 3px;border-radius:3px}
+svg{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:8px;touch-action:none;cursor:crosshair}
+button{font:inherit;font-size:16px;padding:9px 22px;border:0;border-radius:6px;background:var(--nor);color:#fff;margin:8px 8px 0 0;cursor:pointer}
+button.sec{background:#fff;color:var(--nor);border:2px solid var(--nor);padding:6px 16px;font-size:15px;margin:8px 8px 0 0}
+button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+#fb{display:none;margin-top:8px;padding:10px 14px;border-radius:6px;font-size:16px;line-height:1.8;background:#fff;border:2px solid var(--line)}
+#fb.ok{border-color:var(--ok)}#fb.ng{border-color:var(--ng)}
+#fb .r{font-weight:bold;font-size:18px}
+.lg{font-size:13px;color:#5a6b7b;margin-top:4px}
+.f{color:var(--face);font-weight:bold}.n{color:var(--nor);font-weight:bold}
+</style></head><body><div class="w">
+<h1>文を図にしよう ─ 光</h1>
+<div class="sub"><span id="no"></span>　文を読んで、光の線をかこう。画面をなぞるか、●をドラッグして角度を決め、「判定」を押します。角度は「分度器」で測れます。</div>
+<div class="q" id="q"></div>
+<div><button id="pt" class="sec">分度器を出す</button><button id="pm" class="sec" style="display:none">底辺: 鏡の面</button></div>
+<svg id="s" viewBox="0 0 600 290" role="img" aria-label="鏡と法線の図"></svg>
+<button id="ck">判定</button><button id="nx" style="display:none">次へ</button>
+<div id="fb"></div>
+</div>
+<script>
+const Q=[
+{t:'光が鏡の<b>面に対して40°</b>の角度で入射した。<b>入射光線</b>をかきなさい。',side:-1,ref:'面',val:40},
+{t:'光が鏡に<b>入射角40°</b>で入射した。<b>入射光線</b>をかきなさい。',side:-1,ref:'法',val:40},
+{t:'<b>入射角が30°</b>の光が鏡で反射した。<b>反射光線</b>をかきなさい。',side:1,ref:'法',val:30},
+{t:'光が鏡の<b>面に対して30°</b>の角度で入射した。このとき<b>反射光線</b>をかきなさい。',side:1,ref:'面',val:30},
+{t:'光が鏡に<b>垂直</b>に入射した。<b>入射光線</b>をかきなさい。',side:-1,ref:'垂',val:90},
+{t:'<b>反射角が25°</b>だった。このときの<b>入射光線</b>をかきなさい。',side:-1,ref:'法',val:25}
+];
+const O=[300,235],R=175,s=document.getElementById('s');
+let i=0,ang=10,done=false,drag=false,score=0,pOn=false,pm=0;
+const $=id=>document.getElementById(id);
+const rad=d=>d*Math.PI/180;
+const P=(r,d,sd)=>[O[0]+sd*r*Math.cos(rad(d)),O[1]-r*Math.sin(rad(d))];
+const tgt=q=>q.ref==='法'?90-q.val:q.val;
+function arc(r,d1,d2,sd,col,txt){
+ const a=P(r,d1,sd),b=P(r,d2,sd),m=P(r+17,(d1+d2)/2,sd);
+ return `<path d="M${a} A${r} ${r} 0 0 ${sd===1?0:1} ${b}" fill="none" stroke="${col}" stroke-width="3"/>`+
+ `<text x="${m[0]}" y="${m[1]+5}" text-anchor="middle" font-size="15" font-weight="bold" fill="${col}">${txt}</text>`;
+}
+function ray(a,sd,col,dash,isIn){
+ const p=P(R,a,sd),f=isIn?p:O,t=isIn?O:p;
+ return `<line x1="${f[0]}" y1="${f[1]}" x2="${t[0]}" y2="${t[1]}" stroke="${col}" stroke-width="4" ${dash?'stroke-dasharray="9 6"':''} marker-end="url(#ah${col.slice(1)})"/>`;
+}
+function proto(q){
+ const b=pm?(q.side===-1?90:-90):0,r=150,pt=(rr,t)=>P(rr,b+t,1);
+ let h=`<path d="M${pt(r,0)} A${r} ${r} 0 0 0 ${pt(r,180)} Z" fill="rgba(255,226,130,.45)" stroke="#a07800" stroke-width="2"/>`;
+ for(let t=0;t<=180;t+=5){
+  const L=t%90===0?18:t%10===0?12:7,a=pt(r,t),c=pt(r-L,t);
+  h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#7a5c00" stroke-width="1.5"/>`;
+  if(t%10===0){
+   const o=pt(r-28,t),n=pt(r-46,t);
+   h+=`<text x="${o[0]}" y="${o[1]+4}" font-size="11" text-anchor="middle" fill="#5a4300">${t}</text>`+
+      `<text x="${n[0]}" y="${n[1]+4}" font-size="11" text-anchor="middle" fill="#8a7a4a">${180-t}</text>`;
+  }
+ }
+ return h+`<circle cx="${O[0]}" cy="${O[1]}" r="4" fill="#7a5c00"/>`;
+}
+function draw(extra){
+ const q=Q[i],isIn=q.side===-1,u=P(R,ang,q.side);
+ let h=`<defs>`+['2563c9','1f8a4c','c0392b'].map(c=>`<marker id="ah${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#${c}"/></marker>`).join('')+`</defs>`;
+ h+=`<rect x="50" y="${O[1]}" width="500" height="22" fill="#d9e2ea"/><line x1="50" y1="${O[1]}" x2="550" y2="${O[1]}" stroke="#1f2d3d" stroke-width="5"/>`;
+ h+=`<text x="560" y="${O[1]-6}" font-size="14" text-anchor="end" fill="#5a6b7b">鏡の面</text>`;
+ h+=`<line x1="${O[0]}" y1="${O[1]}" x2="${O[0]}" y2="35" stroke="#7b8a99" stroke-width="2" stroke-dasharray="6 5"/><text x="${O[0]+8}" y="48" font-size="14" fill="#5a6b7b">法線</text>`;
+ if(pOn&&!done)h+=proto(q);
+ if(extra)h+=extra;
+ h+=ray(ang,q.side,'#2563c9',false,isIn);
+ if(!done)h+=`<circle cx="${u[0]}" cy="${u[1]}" r="12" fill="#c0392b" stroke="#fff" stroke-width="3"/>`;
+ s.innerHTML=h;
+}
+function load(){
+ const q=Q[i];done=false;ang=10;
+ $('no').textContent=`第${i+1}問 / ${Q.length}問`;$('q').innerHTML=q.t;
+ $('fb').style.display='none';$('nx').style.display='none';$('ck').style.display='';
+ draw();
+}
+function setAng(e){
+ if(done)return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*290/r.height;
+ let a=Math.atan2(O[1]-y,Math.abs(x-O[0]))*180/Math.PI;
+ a=Math.max(0,Math.min(90,Math.round(a/5)*5));ang=a;draw();
+}
+s.addEventListener('pointerdown',e=>{drag=true;s.setPointerCapture(e.pointerId);setAng(e)});
+s.addEventListener('pointermove',e=>{if(drag)setAng(e)});
+s.addEventListener('pointerup',()=>drag=false);
+$('ck').onclick=()=>{
+ const q=Q[i],t=tgt(q),ok=Math.abs(ang-t)<2.5;done=true;if(ok)score++;
+ const sd=q.side,isIn=sd===-1;
+ let ex='';
+ if(!ok)ex+=ray(t,sd,'#1f8a4c',true,isIn);
+ const ar=ok?ang:t;
+ ex+=arc(55,0,ar,sd,'#e07a1f',ar+'°')+arc(95,ar,90,sd,'#2563c9',(90-ar)+'°');
+ draw(ex);
+ const why={面:`「面に対して${q.val}°」は<span class="f">鏡の面</span>から測った角です。法線から測ると${90-q.val}°なので、入射角・反射角は${90-q.val}°になります。`,
+  法:`「${isIn?'入射角':'反射角'}${q.val}°」は<span class="n">法線</span>から測った角です。鏡の面から測ると${90-q.val}°になります。`,
+  垂:`「垂直」は鏡の面と90°をなす向きで、<span class="n">法線</span>と重なります(入射角0°)。`}[q.ref];
+ const mine=`あなたの線は、面から<span class="f">${ang}°</span>(法線から<span class="n">${90-ang}°</span>)です。`;
+ $('fb').className=ok?'ok':'ng';
+ $('fb').innerHTML=`<div class="r" style="color:${ok?'#1f8a4c':'#c0392b'}">${ok?'正解!':'おしい!'}</div>${ok?'':mine+'<br>'}${why}<div class="lg"><span class="f">橙</span>=鏡の面との角 ／ <span class="n">青</span>=法線との角${ok?'':'(緑の点線が正しい線)'}</div>`;
+ $('fb').style.display='block';$('ck').style.display='none';
+ $('nx').style.display='';$('nx').textContent=i===Q.length-1?'結果を見る':'次へ';
+};
+$('nx').onclick=()=>{
+ if(i<Q.length-1){i++;load();return}
+ s.innerHTML='';$('q').innerHTML=`${Q.length}問中 <b>${score}問</b> 正解でした。`;
+ $('fb').className='';$('fb').innerHTML='角度が出てきたら、まず<b>「何から測った角か」</b>(面か、法線か)に線を引いて確かめましょう。';
+ $('nx').textContent='もう一度';$('nx').onclick=()=>location.reload();
+};
+$('pt').onclick=()=>{pOn=!pOn;$('pt').textContent=pOn?'分度器をしまう':'分度器を出す';$('pm').style.display=pOn?'':'none';draw()};
+$('pm').onclick=()=>{pm=1-pm;$('pm').textContent=pm?'底辺: 法線':'底辺: 鏡の面';draw()};
+load();
+</script></body></html>
