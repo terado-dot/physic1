@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文を図につなげよう(蒸留・状態変化)</title>
+<style>
+:root{--ink:#1f2d3d;--bg:#f6f8fa;--line:#cfd8e0;--nor:#2563c9;--ok:#1f8a4c;--ng:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:19px;margin:2px 0 6px}
+.tabs button{font:inherit;font-size:14px;padding:5px 14px;margin:0 6px 6px 0;border:2px solid var(--nor);background:#fff;color:var(--nor);border-radius:6px;cursor:pointer}
+.tabs button.on{background:var(--nor);color:#fff}
+.sub{font-size:13px;color:#5a6b7b;margin-bottom:8px}
+.q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--nor);border-radius:6px;padding:12px 14px;font-size:19px;line-height:2.2}
+.ph{font:inherit;color:inherit;background:#ffe9a8;border:0;border-bottom:3px solid #d9a400;border-radius:3px;padding:1px 4px;margin:0 1px;cursor:pointer}
+.ph.sel{background:#cfe0ff;border-color:var(--nor);outline:2px solid var(--nor)}
+.ph.done{background:#d6f0de;border-color:var(--ok);cursor:default}
+.ph:focus-visible,button:focus-visible{outline:3px solid #ffb703}
+svg{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.hs{fill:transparent;stroke:transparent;pointer-events:none;cursor:pointer}
+svg.act .hs{pointer-events:all}
+svg.act .hs:hover{fill:rgba(37,99,201,.15);stroke:var(--nor);stroke-width:3}
+svg.act .hs.ln:hover{fill:none;stroke:rgba(37,99,201,.35);stroke-width:22}
+.hs.ok{fill:rgba(31,138,76,.2);stroke:var(--ok);stroke-width:3}
+.hs.ln.ok{fill:none;stroke:rgba(31,138,76,.4);stroke-width:22}
+#msg{margin-top:8px;padding:10px 14px;border-radius:6px;font-size:16px;line-height:1.8;background:#fff;border:2px solid var(--line);min-height:48px}
+#msg.ok{border-color:var(--ok)}#msg.ng{border-color:var(--ng)}
+#chk{display:none;margin-top:8px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:16px}
+#chk button,#nx{font:inherit;padding:6px 18px;margin:6px 8px 0 0;border:2px solid var(--nor);background:#fff;color:var(--nor);border-radius:6px;cursor:pointer}
+#nx{display:none;background:var(--nor);color:#fff;padding:9px 22px}
+</style></head><body><div class="w">
+<h1>文を図につなげよう</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub">黄色い語句をタップ → 図の「そこだ」と思う場所をタップ。<span id="pg"></span></div>
+<div class="q" id="q"></div>
+<svg id="s" viewBox="0 0 600 340" role="img"></svg>
+<div id="msg"></div>
+<div id="chk"></div>
+<button id="nx"></button>
+</div>
+<script>
+const $=id=>document.getElementById(id),s=$('s');
+/* 問題1: 蒸留の装置 */
+const tubes=[['A',405],['B',455],['C',505]];
+let f1=`<rect x="150" y="285" width="40" height="45" fill="#9aa7b4"/><ellipse cx="170" cy="272" rx="9" ry="15" fill="#f2994a"/>
+<rect x="158" y="70" width="24" height="75" fill="#fff" stroke="#1f2d3d" stroke-width="4"/>
+<circle cx="170" cy="190" r="55" fill="#fff" stroke="#1f2d3d" stroke-width="4"/><rect x="161" y="130" width="18" height="14" fill="#fff"/>
+<circle cx="170" cy="200" r="44" fill="#cfe6f7"/>
+<rect x="156" y="62" width="28" height="14" fill="#a9744f"/><line x1="170" y1="30" x2="170" y2="100" stroke="#c0392b" stroke-width="4"/><circle cx="170" cy="102" r="6" fill="#c0392b"/>
+<polyline points="182,100 330,100 420,205" fill="none" stroke="#1f2d3d" stroke-width="8"/>
+<g font-size="14" fill="#5a6b7b"><text x="196" y="40">温度計</text><text x="90" y="260" text-anchor="end">枝つきフラスコ</text><text x="250" y="86">ガラス管</text></g>`;
+tubes.forEach(([n,x])=>{f1+=`<path d="M${x} 215 V300 a15 15 0 0 0 30 0 V215" fill="none" stroke="#1f2d3d" stroke-width="4"/><path d="M${x+2} 275 V300 a13 13 0 0 0 26 0 V275Z" fill="#cfe6f7"/><text x="${x+15}" y="337" font-size="16" text-anchor="middle" font-weight="bold">${n}</text>`});
+f1+=`<circle class="hs" data-id="flaskLiq" cx="170" cy="200" r="44"/><circle class="hs" data-id="bulb" cx="170" cy="102" r="16"/>
+<polyline class="hs ln" data-id="pipe" points="182,100 330,100 420,205" fill="none" stroke-width="22"/>`;
+tubes.forEach(([n,x])=>{f1+=`<rect class="hs" data-id="t${n}" x="${x-5}" y="212" width="40" height="108"/>`});
+/* 問題2: 密度と粒子 */
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#2563c9"/>`;
+let f2=`<rect x="60" y="110" width="80" height="80" fill="none" stroke="#1f2d3d" stroke-width="4"/><rect x="260" y="60" width="300" height="130" fill="none" stroke="#1f2d3d" stroke-width="4"/>`;
+for(let r=0;r<3;r++)for(let c=0;c<4;c++)f2+=dot(69+18*c,181-18*r);
+[[330,140],[280,80],[380,95],[430,175],[470,75],[520,140],[290,175],[400,140],[350,70],[450,120],[540,80],[500,180]].forEach(p=>f2+=dot(...p));
+f2+=`<rect x="60" y="136" width="54" height="54" fill="none" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="300" y="110" width="54" height="54" fill="none" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g font-size="17" font-weight="bold" text-anchor="middle"><text x="100" y="220">液体</text><text x="410" y="220">気体</text></g>
+<g font-size="14" fill="#5a6b7b" text-anchor="middle"><text x="100" y="242">粒子 12個</text><text x="410" y="242">粒子 12個</text></g>
+<text x="300" y="285" font-size="14" fill="#e07a1f" text-anchor="middle">オレンジの点線の四角は、どちらも同じ大きさ</text>
+<rect class="hs" data-id="liqBox" x="60" y="110" width="80" height="80"/><rect class="hs" data-id="gasBox" x="260" y="60" width="300" height="130"/>
+<rect class="hs" data-id="liqUnit" x="60" y="136" width="54" height="54"/><rect class="hs" data-id="gasUnit" x="300" y="110" width="54" height="54"/>`;
+const P=[
+{text:`水とエタノールの<button class="ph" data-k="mix">混合物</button>を枝つきフラスコに入れて加熱した。<button class="ph" data-k="gas">出てきた気体</button>を冷やして液体にし、<button class="ph" data-k="order">試験管A、B、Cの順</button>に、<button class="ph" data-k="vol">約2cm³ずつ</button>ためた。<button class="ph" data-k="therm">温度計の球部は枝の付け根の高さ</button>に合わせた。`,
+ fig:f1,tab:'問題1 蒸留の装置',
+ K:{mix:{t:['flaskLiq'],q:'この混合物は図のどこにある?',h:'「入れて加熱した」のはどこかな。',e:'「水とエタノールの混合物」は、フラスコの中の液体です。まだ分けていない、もとの混合物のことです。'},
+ gas:{t:['pipe'],q:'この気体が通る道すじは図のどこ?',h:'冷やして液体にする前に、気体が通る場所です。',e:'加熱でフラスコから出た気体は、枝からガラス管を通って試験管へ向かいます。'},
+ order:{t:['tA'],q:'いちばん最初にためる試験管はどれ?',h:'「順に」の、はじめはどれかな。',e:'「A、B、Cの順に」は、ためた順番です。最初にたまるのが試験管A、最後がCです。'},
+ vol:{t:['tA','tB','tC'],q:'この量がたまっているのは図のどこ?(どれか1か所をタップ)',h:'「ためた」のはどこかな。',e:'「約2cm³ずつ」は、<b>試験管1本あたり</b>の量です。A、B、Cそれぞれに約2cm³ずつたまっています(3本の合計ではありません)。'},
+ therm:{t:['bulb'],q:'図で、温度計の「球部」はどこ?',h:'球部は、温度計の先の丸い部分です。',e:'球部は枝の付け根の高さにあります。測っているのはフラスコの液ではなく、枝へ出ていく<b>気体の温度</b>です。'}},
+ N:{flaskLiq:'フラスコの中の液体',bulb:'温度計の球部',pipe:'ガラス管',tA:'試験管A',tB:'試験管B',tC:'試験管C'},
+ chk:{when:'vol',q:'試験管A〜Cにたまった液体は、あわせて約何cm³?',o:['約2cm³','約6cm³','約8cm³'],a:1,ok:'1本あたり約2cm³が3本分で、あわせて約6cm³です。',ng:'「ずつ」は1本ごとの量です。3本分を考えよう。'},
+ end:'数量が出てきたら、<b>「何1つ分の量か」「どこの量か」</b>を図で確かめましょう。'},
+{text:`エタノールを加熱して液体から気体に変えた。<button class="ph" data-k="cnt">粒子の数は変わらない</button>が、<button class="ph" data-k="vol">体積は大きくなった</button>。液体のときは<button class="ph" data-k="dh">密度が大きく</button>、気体になると<button class="ph" data-k="dl">密度が小さく</button>なる。`,
+ fig:f2,tab:'問題2 密度と粒子',
+ K:{cnt:{t:['liqBox','gasBox'],q:'粒子の数を数えるのは、どの範囲?(どちらの入れ物でもよい)',h:'入れ物ぜんたいの粒子を数えます。',e:'どちらの入れ物にも粒子は12個あります。粒子の数は変わらず、広い空間に散らばっただけです。'},
+ vol:{t:['gasBox'],q:'体積が大きくなったのは、図のどこ?',h:'「体積」は入れ物ぜんたいの大きさです。点線の四角ではありません。',e:'体積は入れ物ぜんたいの大きさです。気体では、同じ12個の粒子がずっと広い空間に散らばっています。'},
+ dh:{t:['liqUnit'],q:'密度が大きいのは、図のどの部分?(同じ大きさの点線の四角で比べよう)',h:'同じ大きさの四角に、粒子がたくさん入っているのはどちらかな。',e:'密度は「同じ大きさ(体積)の中にどれだけ物質があるか」です。点線の四角に粒子が9個入っています。<b>粒子がぎっしり詰まっているほど、密度は大きい</b>。'},
+ dl:{t:['gasUnit'],q:'密度が小さいのは、図のどの部分?',h:'同じ大きさの四角に、粒子が少ししか入っていない方です。',e:'同じ大きさの点線の四角に、粒子が1個しか入っていません。<b>粒子がまばらなほど、密度は小さい</b>。'}},
+ N:{liqBox:'液体の入れ物ぜんたい',gasBox:'気体の入れ物ぜんたい',liqUnit:'液体の中の点線の四角',gasUnit:'気体の中の点線の四角'},
+ chk:{when:'last',q:'気体のエタノールを冷やして液体にもどすと、密度はどうなる?',o:['大きくなる','小さくなる','変わらない'],a:0,ok:'粒子の間がせまくなって詰まるので、密度は大きくなります。蒸留で試験管にたまった液体も同じです。',ng:'冷やすと粒子がぎゅっと集まります。同じ大きさの四角の中の粒子の数は、どうなるかな。'},
+ end:'「密度が大きい」は<b>同じ体積の中に粒子が多い(詰まっている)</b>、「小さい」は<b>少ない(まばら)</b>ということです。'}
+];
+let cur=0,sel=null,solved=0;
+const tabs=$('tabs');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.tab;b.onclick=()=>load(i);tabs.appendChild(b)});
+function msg(t,c){$('msg').innerHTML=t;$('msg').className=c||''}
+function load(n){
+ cur=n;sel=null;solved=0;const p=P[n];
+ tabs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('q').innerHTML=p.text;s.innerHTML=p.fig;s.classList.remove('act');
+ $('pg').textContent='0 / '+Object.keys(p.K).length;
+ $('nx').style.display='none';
+ $('chk').style.display='none';
+ $('chk').innerHTML=`確認:${p.chk.q}<br>`+p.chk.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');
+ $('chk').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('chk').querySelectorAll('.r').forEach(x=>x.remove());
+  const ok=+b.dataset.i===p.chk.a,d=document.createElement('div');d.className='r';d.style.marginTop='8px';
+  d.innerHTML=ok?`<b style="color:#1f8a4c">正解!</b> ${p.chk.ok}`:`<b style="color:#c0392b">おしい。</b>${p.chk.ng}`;$('chk').appendChild(d)});
+ msg('語句をタップして始めよう。');
+ document.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;
+  document.querySelectorAll('.ph').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');sel=b.dataset.k;s.classList.add('act');msg(p.K[sel].q)});
+ s.querySelectorAll('.hs').forEach(e=>e.addEventListener('click',()=>{
+  if(!sel)return;const id=e.dataset.id,k=p.K[sel];
+  if(k.t.includes(id)){
+   k.t.forEach(t=>s.querySelector(`[data-id="${t}"]`).classList.add('ok'));
+   const b=document.querySelector(`.ph[data-k="${sel}"]`);b.classList.remove('sel');b.classList.add('done');
+   msg('<b style="color:#1f8a4c">正解!</b><br>'+k.e,'ok');
+   if(p.chk.when===sel)$('chk').style.display='block';
+   solved++;$('pg').textContent=solved+' / '+Object.keys(p.K).length;sel=null;s.classList.remove('act');
+   if(solved===Object.keys(p.K).length){
+    msg($('msg').innerHTML+'<br><br>全部つながりました。'+p.end,'ok');
+    if(p.chk.when==='last')$('chk').style.display='block';
+    $('nx').textContent=n<P.length-1?'次の問題へ':'問題1にもどる';$('nx').style.display='inline-block';
+   }
+  }else msg(`そこは「${p.N[id]}」です。もう一度。<br>ヒント:${k.h}`,'ng');
+ }));
+}
+$('nx').onclick=()=>load((cur+1)%P.length);
+load(0);
+</script></body></html>
