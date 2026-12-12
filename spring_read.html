@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文とグラフを読もう(ばね)</title>
+<style>
+:root{--ink:#1f2d3d;--bg:#f6f8fa;--line:#cfd8e0;--nor:#2563c9;--ok:#1f8a4c;--ng:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:12px}
+h1{font-size:19px;margin:2px 0 6px}
+.tabs button{font:inherit;font-size:14px;padding:5px 14px;margin:0 6px 6px 0;border:2px solid var(--nor);background:#fff;color:var(--nor);border-radius:6px;cursor:pointer}
+.tabs button.on{background:var(--nor);color:#fff}
+.sub{font-size:13px;color:#5a6b7b;margin-bottom:8px}
+.q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--nor);border-radius:6px;padding:12px 14px;font-size:19px;line-height:2.2}
+.ph{font:inherit;color:inherit;background:#ffe9a8;border:0;border-bottom:3px solid #d9a400;border-radius:3px;padding:1px 4px;margin:0 1px;cursor:pointer}
+.ph.sel{background:#cfe0ff;border-color:var(--nor);outline:2px solid var(--nor)}
+.ph.done{background:#d6f0de;border-color:var(--ok);cursor:default}
+.ph:focus-visible,button:focus-visible{outline:3px solid #ffb703}
+svg{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.hs{fill:transparent;stroke:transparent;pointer-events:none;cursor:pointer}
+svg.act .hs{pointer-events:all}
+svg.act .hs:hover{fill:rgba(37,99,201,.15);stroke:var(--nor);stroke-width:3}
+svg.act .hs.ln:hover{fill:none;stroke:rgba(37,99,201,.35);stroke-width:16}
+.hs.ok{fill:rgba(31,138,76,.2);stroke:var(--ok);stroke-width:3}
+.hs.ln.ok{fill:none;stroke:rgba(31,138,76,.4);stroke-width:16}
+#msg{margin-top:8px;padding:10px 14px;border-radius:6px;font-size:16px;line-height:1.8;background:#fff;border:2px solid var(--line);min-height:48px}
+#msg.ok{border-color:var(--ok)}#msg.ng{border-color:var(--ng)}
+#chk{display:none;margin-top:8px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:16px}
+#chk button,#nx{font:inherit;padding:6px 18px;margin:6px 8px 0 0;border:2px solid var(--nor);background:#fff;color:var(--nor);border-radius:6px;cursor:pointer}
+#nx{display:none;background:var(--nor);color:#fff;padding:9px 22px}
+</style></head><body><div class="w">
+<h1>文とグラフを読もう ─ ばね</h1>
+<div class="tabs" id="tabs"></div>
+<div class="sub">黄色い語句をタップ → 図やグラフの「そこだ」と思う場所をタップ。<span id="pg"></span></div>
+<div class="q" id="q"></div>
+<svg id="s" viewBox="0 0 600 345" role="img"></svg>
+<div id="msg"></div>
+<div id="chk"></div>
+<button id="nx"></button>
+</div>
+<script>
+const $=id=>document.getElementById(id),s=$('s');
+/* ばねの図 */
+const spr=(x,y0,y1)=>{let p=`${x},${y0} ${x},${y0+8}`;const n=10,a=y0+8,b=y1-8;
+ for(let i=0;i<n;i++)p+=` ${x+(i%2?-16:16)},${a+(b-a)*(i+.5)/n}`;
+ return `<polyline points="${p} ${x},${b} ${x},${y1}" fill="none" stroke="#1f2d3d" stroke-width="3"/>`};
+const bar=(x,y0,y1,c)=>`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${c}" stroke-width="3"/><line x1="${x-7}" y1="${y0}" x2="${x+7}" y2="${y0}" stroke="${c}" stroke-width="3"/><line x1="${x-7}" y1="${y1}" x2="${x+7}" y2="${y1}" stroke="${c}" stroke-width="3"/>`;
+const ln=(id,x,y0,y1)=>`<polyline class="hs ln" data-id="${id}" points="${x},${y0} ${x},${y1}" fill="none" stroke-width="16"/>`;
+const f1=`<line x1="90" y1="36" x2="520" y2="36" stroke="#1f2d3d" stroke-width="5"/>`+spr(150,38,190)+spr(360,38,250)
++`<rect x="335" y="250" width="50" height="36" fill="#9aa7b4" stroke="#1f2d3d" stroke-width="2"/><text x="360" y="273" font-size="13" text-anchor="middle" fill="#fff">おもり</text>`
++`<line x1="150" y1="190" x2="485" y2="190" stroke="#e07a1f" stroke-width="2" stroke-dasharray="6 5"/>`
++bar(215,38,190,'#7b8a99')+bar(435,38,250,'#7b8a99')+bar(470,190,250,'#7b8a99')
++`<g font-size="14" fill="#5a6b7b" text-anchor="middle"><text x="150" y="215">おもりなし</text><text x="360" y="310">おもりをつるした</text></g>`
++ln('barNat',215,38,190)+ln('barTot',435,38,250)+ln('barExt',470,190,250)
++`<rect class="hs" data-id="wt" x="335" y="250" width="50" height="36"/>`;
+/* グラフ */
+const X=f=>80+f*90,Y=(v,m)=>300-v*260/m;
+function graph(m,yl,a,b){
+ let h='';
+ for(let f=0;f<=5;f++)h+=`<line x1="${X(f)}" y1="40" x2="${X(f)}" y2="300" stroke="#e3e9ef"/><text x="${X(f)}" y="319" font-size="13" text-anchor="middle" fill="#5a6b7b">${f}</text>`;
+ for(let v=0;v<=m;v+=2)h+=`<line x1="80" y1="${Y(v,m)}" x2="530" y2="${Y(v,m)}" stroke="#e3e9ef"/><text x="72" y="${Y(v,m)+4}" font-size="13" text-anchor="end" fill="#5a6b7b">${v}</text>`;
+ return h+`<line x1="80" y1="300" x2="530" y2="300" stroke="#1f2d3d" stroke-width="2"/><line x1="80" y1="40" x2="80" y2="300" stroke="#1f2d3d" stroke-width="2"/>
+<text x="530" y="338" font-size="13" text-anchor="end" fill="#1f2d3d">ばねにはたらく力の大きさ(N)</text><text x="90" y="28" font-size="14" fill="#1f2d3d" font-weight="bold">${yl}</text>
+<line x1="${X(0)}" y1="${Y(a,m)}" x2="${X(5)}" y2="${Y(b,m)}" stroke="#2563c9" stroke-width="3"/>`;
+}
+const f2=graph(20,'ばねの長さ(cm)',10,20)
++`<line x1="80" y1="${Y(10,20)}" x2="362" y2="${Y(10,20)}" stroke="#e07a1f" stroke-width="2" stroke-dasharray="6 5"/>`
++bar(338,300,Y(16,20),'#2563c9')+bar(362,Y(10,20),Y(16,20),'#e07a1f')+`<circle cx="${X(3)}" cy="${Y(16,20)}" r="5" fill="#2563c9"/>`
++`<rect class="hs" data-id="yl" x="84" y="8" width="150" height="26"/><circle class="hs" data-id="pt10" cx="80" cy="${Y(10,20)}" r="14"/><circle class="hs" data-id="org" cx="80" cy="300" r="14"/>`
++ln('barLen',338,300,Y(16,20))+ln('barExt',362,Y(10,20),Y(16,20));
+const f3=graph(12,'ばねののび(cm)',0,10)
++bar(350,300,Y(6,12),'#e07a1f')+`<circle cx="${X(3)}" cy="${Y(6,12)}" r="5" fill="#2563c9"/>`
++`<rect class="hs" data-id="yl" x="84" y="8" width="150" height="26"/><circle class="hs" data-id="org" cx="80" cy="300" r="14"/>`+ln('barExt',350,300,Y(6,12));
+const dl=(id,x0,y0,x1,y1)=>`<polyline class="hs ln" data-id="${id}" points="${x0},${y0} ${x1},${y1}" fill="none" stroke-width="16"/>`;
+const f4=graph(20,'ばねの長さ・のび(cm)',10,20)
++`<line x1="${X(0)}" y1="${Y(0,20)}" x2="${X(5)}" y2="${Y(10,20)}" stroke="#2563c9" stroke-width="3"/>`
++bar(350,Y(6,20),Y(16,20),'#e07a1f')+`<circle cx="${X(3)}" cy="${Y(16,20)}" r="5" fill="#2563c9"/><circle cx="${X(3)}" cy="${Y(6,20)}" r="5" fill="#2563c9"/>`
++dl('lineLen',X(0),Y(10,20),X(5),Y(20,20))+dl('lineExt',X(0),Y(0,20),X(5),Y(10,20))
++`<circle class="hs" data-id="org" cx="80" cy="300" r="14"/><circle class="hs" data-id="pt10" cx="80" cy="${Y(10,20)}" r="14"/>`
++ln('barDiff',350,Y(6,20),Y(16,20));
+const P=[
+{tab:'問題1 図で区別',fig:f1,
+ text:`<button class="ph" data-k="nat">自然長10cm</button>のばねに、<button class="ph" data-k="wt">おもりをつるした</button>ところ、<button class="ph" data-k="tot">ばねの全体の長さは14cm</button>になった。このときの<button class="ph" data-k="ext">ばねののび</button>を答えなさい。`,
+ K:{nat:{t:['barNat'],q:'「自然長」を表す線は、図のどれ?',h:'自然長は、おもりをつるす前のばねの長さです。',e:'自然長は、何もつるしていないときのばねの長さです。左のばねの端から端まで(10cm)です。'},
+ wt:{t:['wt'],q:'「つるした」ものは、図のどこ?',h:'ばねの下に下がっているものです。',e:'ばねの下にぶら下がっているのが、おもりです。'},
+ tot:{t:['barTot'],q:'「ばねの全体の長さ」を表す線は、図のどれ?',h:'「全体」は、ばねの上の端から下の端までぜんぶです。',e:'全体の長さは、ばねの上の端から下の端までぜんぶ(14cm)です。自然長より長くなっています。'},
+ ext:{t:['barExt'],q:'「ばねののび」を表す線は、図のどれ?',h:'「のび」は、自然長から増えた分だけです。',e:'「のび」は、<b>自然長からどれだけ長くなったか</b>です。点線(自然長の位置)から下の部分が、のびです。'}},
+ N:{barNat:'おもりなしのばねの長さの線',barTot:'おもりをつるしたばね全体の長さの線',barExt:'自然長からあとの部分の線',wt:'おもり'},
+ chk:{when:'ext',q:'ばねののびは何cm?',o:['4cm','10cm','14cm'],a:0,ok:'全体の長さ14cm − 自然長10cm = 4cm です。',ng:'のび = 全体の長さ − 自然長 です。'},
+ end:'<b>「全体の長さ」と「のび」は別のもの</b>です。のび = 全体の長さ − 自然長。'},
+{tab:'問題2 グラフ(ばねの長さ)',fig:f2,
+ text:`ばねについて、力の大きさとばねの長さの関係をグラフに表した。<button class="ph" data-k="ax">縦軸</button>は、ばねの全体の長さである。<button class="ph" data-k="f0">力を加えないとき</button>のばねの長さが自然長である。力が3Nのとき、<button class="ph" data-k="len">ばねの全体の長さ</button>と<button class="ph" data-k="ext">ばねののび</button>をグラフから読み取りなさい。`,
+ K:{ax:{t:['yl'],q:'縦軸の名前は、図のどこに書いてある?',h:'縦の線の上のほうに書いてある文字です。',e:'まず縦軸の名前を確認します。このグラフは「ばねの長さ」、つまり<b>全体の長さ</b>です。'},
+ f0:{t:['pt10'],q:'力を加えないとき(0N)のばねの長さを表す点は、どこ?',h:'力が0Nのとき=横軸の左端の線の上です。ばねの長さが0cmにはなりません。',e:'力が0Nのときの長さが自然長です。グラフが縦軸と交わる点(10cm)で、原点ではありません。'},
+ len:{t:['barLen'],q:'3Nのときの「全体の長さ」を表す線は、どれ?',h:'「全体の長さ」は、いちばん下(0cm)からの高さです。',e:'全体の長さは、横軸(0cm)から線までの高さです。3Nのとき16cmです。'},
+ ext:{t:['barExt'],q:'3Nのときの「のび」を表す線は、どれ?',h:'「のび」は、自然長(10cmの点線)から上の部分です。',e:'のびは、<b>自然長(10cm)から線までの高さ</b>です。3Nのとき、のびは6cmです。'}},
+ N:{yl:'縦軸の名前',pt10:'縦軸が10cmの点',org:'原点(長さ0cm)',barLen:'0cmから16cmまでの高さ',barExt:'10cmから16cmまでの部分'},
+ chk:{when:'last',q:'3Nのとき、ばねののびは何cm?',o:['6cm','10cm','16cm'],a:0,ok:'全体の長さ16cm − 自然長10cm = 6cm です。',ng:'のび = 全体の長さ − 自然長 です。'},
+ end:'このグラフでは、<b>全体の長さ=0cmからの高さ</b>、<b>のび=自然長(10cm)からの高さ</b>です。'},
+{tab:'問題3 グラフ(ばねののび)',fig:f3,
+ text:`同じばねについて、<button class="ph" data-k="ax">縦軸</button>をばねののびにしてグラフをかいた。<button class="ph" data-k="f0">力を加えないとき</button>、ばねののびは0cmである。力が3Nのときの<button class="ph" data-k="ext">ばねののび</button>は、グラフの高さから読み取れる。`,
+ K:{ax:{t:['yl'],q:'縦軸の名前は、図のどこに書いてある?',h:'縦の線の上のほうに書いてある文字です。',e:'縦軸は「ばねののび」です。問題2とちがい、<b>全体の長さではありません</b>。'},
+ f0:{t:['org'],q:'力を加えないとき(0N)の「のび」を表す点は、どこ?',h:'力が0Nのとき、ばねはのびていません。',e:'力が0Nのとき、のびは0cmです。グラフは原点を通ります。'},
+ ext:{t:['barExt'],q:'3Nのときの「のび」を表す線は、どれ?',h:'「のび」は、いちばん下(0cm)からの高さです。',e:'縦軸がのびなので、横軸から線までの高さがそのまま「のび」です。3Nのとき6cmです。'}},
+ N:{yl:'縦軸の名前',org:'原点(のび0cm)',barExt:'0cmから6cmまでの高さ'},
+ chk:{when:'last',q:'3Nのとき、ばねの全体の長さは何cm?(自然長は10cm)',o:['6cm','10cm','16cm'],a:2,ok:'自然長10cm + のび6cm = 16cm です。問題2のグラフと同じ結果です。',ng:'全体の長さ = 自然長 + のび です。'},
+ end:'まず<b>縦軸の名前</b>を確認しましょう。縦軸が「のび」なら、読み取った値は「のび」です。全体の長さは、自然長を足して求めます。'},
+{tab:'問題4 グラフ(長さとのび)',fig:f4,
+ text:`グラフには、ばねの長さとばねののびの2本の直線がかかれている。<button class="ph" data-k="len">ばねの全体の長さを表す直線</button>と<button class="ph" data-k="ext">ばねののびを表す直線</button>を見分けなさい。<button class="ph" data-k="f0">力を加えないときののび</button>は0cm、<button class="ph" data-k="nat">力を加えないときの全体の長さ</button>が自然長である。力が3Nのとき、<button class="ph" data-k="diff">2本の直線の間の高さ</button>を調べなさい。`,
+ K:{len:{t:['lineLen'],q:'ばねの「全体の長さ」を表す直線は、どちら?',h:'力が0Nのとき、ばねの長さは0cmではありません。0より上から始まる直線です。',e:'全体の長さの直線は、力が0Nのとき自然長(10cm)から始まります。力を加えなくても、ばねには長さがあるからです。'},
+ ext:{t:['lineExt'],q:'ばねの「のび」を表す直線は、どちら?',h:'力が0Nのとき、ばねはのびていません(0cm)。',e:'のびの直線は、力が0Nのとき0cmから始まります。何もつるさなければ、のびていないからです。'},
+ f0:{t:['org'],q:'力を加えないときの「のび」を表す点は、どこ?',h:'のびが0cm=縦軸のいちばん下です。',e:'力が0Nのとき、のびは0cmです。のびの直線は原点を通ります。'},
+ nat:{t:['pt10'],q:'力を加えないときの「全体の長さ」を表す点は、どこ?',h:'何もつるさないときの、ばねの全体の長さです。',e:'力が0Nのときの全体の長さが自然長です。全体の長さの直線が縦軸と交わる点(10cm)です。'},
+ diff:{t:['barDiff'],q:'3Nのときの、2本の直線の間の高さを表す線は、どれ?',h:'同じ力(3N)の位置で、上の直線と下の直線のあいだを見ます。',e:'3Nのとき全体の長さは16cm、のびは6cmで、その差は10cmです。<b>2本の直線の間の高さは、どの力でも自然長(10cm)と同じ</b>です。'}},
+ N:{lineLen:'10cmから始まる直線',lineExt:'0cmから始まる直線',org:'原点(0,0)',pt10:'縦軸が10cmの点',barDiff:'3Nのときの2本の直線の間の部分'},
+ chk:{when:'last',q:'4Nのとき、のびを表す直線の高さは8cmです。このとき、ばねの全体の長さは何cm?',o:['8cm','10cm','18cm'],a:2,ok:'のび8cm + 自然長10cm = 18cm です。2本の直線の差は、いつも自然長10cmです。',ng:'全体の長さ = のび + 自然長 です。2本の直線の差は何cmだったかな。'},
+ end:'全体の長さの直線とのびの直線は<b>平行</b>で、その間の高さは<b>自然長</b>です。のび = 全体の長さ − 自然長。'}
+];
+let cur=0,sel=null,solved=0;
+const tabs=$('tabs');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.tab;b.onclick=()=>load(i);tabs.appendChild(b)});
+function msg(t,c){$('msg').innerHTML=t;$('msg').className=c||''}
+function load(n){
+ cur=n;sel=null;solved=0;const p=P[n],cnt=Object.keys(p.K).length;
+ tabs.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('q').innerHTML=p.text;s.innerHTML=p.fig;s.classList.remove('act');
+ $('pg').textContent='0 / '+cnt;$('nx').style.display='none';$('chk').style.display='none';
+ $('chk').innerHTML=`確認:${p.chk.q}<br>`+p.chk.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('');
+ $('chk').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('chk').querySelectorAll('.r').forEach(x=>x.remove());
+  const ok=+b.dataset.i===p.chk.a,d=document.createElement('div');d.className='r';d.style.marginTop='8px';
+  d.innerHTML=ok?`<b style="color:#1f8a4c">正解!</b> ${p.chk.ok}`:`<b style="color:#c0392b">おしい。</b>${p.chk.ng}`;$('chk').appendChild(d)});
+ msg('語句をタップして始めよう。');
+ document.querySelectorAll('.ph').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;
+  document.querySelectorAll('.ph').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');sel=b.dataset.k;s.classList.add('act');msg(p.K[sel].q)});
+ s.querySelectorAll('.hs').forEach(e=>e.addEventListener('click',()=>{
+  if(!sel)return;const id=e.dataset.id,k=p.K[sel];
+  if(k.t.includes(id)){
+   k.t.forEach(t=>s.querySelector(`[data-id="${t}"]`).classList.add('ok'));
+   const b=document.querySelector(`.ph[data-k="${sel}"]`);b.classList.remove('sel');b.classList.add('done');
+   msg('<b style="color:#1f8a4c">正解!</b><br>'+k.e,'ok');
+   if(p.chk.when===sel)$('chk').style.display='block';
+   solved++;$('pg').textContent=solved+' / '+cnt;sel=null;s.classList.remove('act');
+   if(solved===cnt){
+    msg($('msg').innerHTML+'<br><br>全部つながりました。'+p.end,'ok');
+    if(p.chk.when==='last')$('chk').style.display='block';
+    $('nx').textContent=n<P.length-1?'次の問題へ':'問題1にもどる';$('nx').style.display='inline-block';
+   }
+  }else msg(`そこは「${p.N[id]}」です。もう一度。<br>ヒント:${k.h}`,'ng');
+ }));
+}
+$('nx').onclick=()=>load((cur+1)%P.length);
+load(0);
+</script></body></html>
